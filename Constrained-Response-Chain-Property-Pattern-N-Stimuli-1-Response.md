@@ -1,0 +1,140 @@
+* [Description](#description)
+* [State-Based Pattern](#state-based-pattern)
+
+## Description
+
+* [Pattern in the original catalog](http://ps-patterns.wikidot.com/constrained-response-chain-property-pattern)
+* Structured English Specification:
+`Scope, if S[<Chain>] [has occurred], then in response [within Time(0)] P eventually holds without Z_P ever holding.`
+
+## State-Based Pattern
+
+```
+How to add elements t4, z4 to the chain:
+1. Make END a committed state.
+2. Add states 1, 2.
+3. Add transitions from END to 1, one with guard T4_holds == 0 && Z4_holds == 0, and one with guard T4_holds == 0 && Z4_holds == 1 and update Z_Flag = 1.
+4. Add transition from END to 2 with guard T4_holds == 1.
+5. Add transition from 1 to 2 with sync T4_reached?.
+6. Add transition from 1 to 1 with sync Z4_reached? and update Z_Flag = 1.
+7. Rename END.
+8. Rename 2 to END.
+9. If the observer is timed, update timeguards on added transitions and states.
+10. Follow scope-specific instructions.
+```
+### Untimed
+
+#### Globally
+
+`Nothing forther to do for adding elelemts to the chain.`
+
+` Chain_Finished --> (END and Z_Flag == 0) `
+
+![Constrained Response Chain Globally untimed observer](img/ResponseChainConstrainedN1_State_Globally_Untimed.png)
+
+
+#### Before R
+
+```
+To add an element to the chain, do the following:
+Update the transitions to EVALUATE and ERROR.
+```
+
+` A[] not ERROR `
+
+![Constrained Response Chain Before untimed observer](img/ResponseChainConstrainedN1_State_Before_Untimed.png)
+
+
+#### After Q
+
+`Nothing forther to do for adding elelemts to the chain.`
+
+` Chain_Finished --> (END and Z_Flag == 0) `
+
+![Constrained Response Chain After untimed observer](img/ResponseChainConstrainedN1_State_After_Untimed.png)
+
+
+#### Between Q and R
+
+```
+To add an element to the chain, do the following:
+Update the transitions to EVALUATE and ERROR.
+```
+
+` A[] not ERROR `
+
+![Constrained Response Chain Between untimed observer](img/ResponseChainConstrainedN1_State_Between_Untimed.png)
+
+
+#### After Q Until R
+
+```
+To add an element to the chain, do the following:
+Update the transition to EVALUATE.
+```
+
+```
+Chain_Finished --> (END and Z_Flag == 0)
+A[] not ERROR
+```
+
+![Constrained Response Chain Until untimed observer](img/ResponseChainConstrainedN1_State_Until_Untimed.png)
+
+
+### Timed
+
+#### Globally
+
+`Nothing forther to do for adding elelemts to the chain.`
+
+` Chain_Finished --> (END and Z_Flag == 0) `
+
+![Constrained Response Chain Globally timed observer](img/ResponseChainConstrainedN1_State_Globally_Timed.png)
+
+
+#### Before R
+
+```
+To add an element to the chain, do the following:
+Update the transitions to EVALUATE and ERROR.
+```
+
+` A[] not ERROR `
+
+![Constrained Response Chain Before timed observer](img/ResponseChainConstrainedN1_State_Before_Timed.png)
+
+
+#### After Q
+
+`Nothing forther to do for adding elelemts to the chain.`
+
+` Chain_Finished --> (END and Z_Flag == 0) `
+
+![Constrained Response Chain After timed observer](img/ResponseChainConstrainedN1_State_After_Timed.png)
+
+
+#### Between Q and R
+
+```
+To add an element to the chain, do the following:
+Update the transitions to EVALUATE and ERROR.
+```
+
+` A[] not ERROR `
+
+![Constrained Response Chain Between timed observer](img/ResponseChainConstrainedN1_State_Between_Timed.png)
+
+
+#### After Q Until R
+
+```
+To add an element to the chain, do the following:
+Update the transition to EVALUATE.
+```
+
+```
+Chain_Finished --> (END and Z_Flag == 0)
+A[] not ERROR
+```
+
+![Constrained Response Chain Until timed observer](img/ResponseChainConstrainedN1_State_Until_Timed.png)
