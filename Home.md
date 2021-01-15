@@ -1,6 +1,7 @@
-# Patterns
+# Property Specification Patterns for UPPAAL
 
-The following specification patterns follow a **state-based formalism**, that is, we specify properties in terms of states.
+The following property specification patterns follow a state-based formalism, that is, properties related to the locations of the timed automata.
+For each pattern, either the untimed or timed version, we consider five scopes: Globally, Before R, After Q, Between Q and R, and Between Q and R.
 
 ## Occurrence
 Occurrence patterns detail the circumstances for a given state to arise during system execution.
@@ -38,19 +39,8 @@ Order patterns describe the relative sequences in which multiple states can occu
 * [Until Property Pattern](Until-Property-Pattern)
 
 
+# Status of the catalog
 
-# Verification
-
-To enable the verification with UPPAAL, we use the observer or flag techniques (see discussion [here](Specification-Patterns-for-UPPAAL)).
-* For the observer technique, we adjust the system model to emit events when the system enters or leaves state `X`, that is, `X_reached` or `X_left` is respectively sent through broadcast channels to the observer.
-* An observer may have a local clock `c`.
-* For the flag technique, we adjust the system model by adding a global variable `X_holds` that is set to `1` when the system enters state `X` and that is set to `0` when the system leaves state `X`. Consequently, we can check whether `X_holds == 1` or `X_holds == 0` in a formula and especially in guards of the observers.
-* For the flag technique, we adjust the system model by adding a global variable `X_held_once = 0` (i.e., it is initialized with `0`) that is set to `1` iff state `X` has been reached. When leaving state `X`, the variable is not reset such that it provides information whether the state `X` has been reached once yet or not.
-
-
-# Status
-
-For each pattern for either the untimed or timed version, we consider five scopes.
 
 |   | Pattern                                               | Untimed | Timed   |
 | -:| ----------------------------------------------------- |:-------:|:-------:|
