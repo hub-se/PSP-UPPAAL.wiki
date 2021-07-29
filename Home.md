@@ -58,7 +58,7 @@ Order patterns describe the relative sequences in which multiple states can occu
 |12 | Response Chain: N stimuli - 1 response                | ✓       | ✓       |
 |13 | Response Invariance                                   | ✓       | ✓       |
 |14 | Constrained Response Chain: 1 stimulus - N responses  | ✓       | ✓       |
-|17 | Constrained Response Chain: N stimuli - 1 response    | ✓       | ✓       |
+|15 | Constrained Response Chain: N stimuli - 1 response    | ✓       | ✓       |
 |16 | Precedence                                            | ✓       | ✓       |
 |17 | Precedence Chain: N causes - 1 effect                 | ✓       | --      |
 |18 | Precedence Chain: 1 cause - N effects                 | ✓       | --      |
