@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -26,6 +27,7 @@ INIT --> O1
 #### Before R
 
 ```
+A[] not R /as exit condition, property is satisfied if true/
 A[] INIT imply P /as precondition/
 A[] INIT imply R /as exit condition/
 A[] INIT imply S /as exit condition/
@@ -79,7 +81,6 @@ O1 --> O2
 
 ```
 A[] INIT imply P /as precondition/
-A[] INIT imply S /as exit condition/
 INIT --> O1
 ```
 
@@ -101,7 +102,6 @@ A[] not ERROR
 
 ```
 A[] INIT imply P /as precondition/
-A[] INIT imply S /as exit condition/
 INIT --> O1
 ```
 
@@ -128,3 +128,8 @@ A[] not ERROR
 ```
 
 ![Until Until Q and R timed observer](img/Until_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

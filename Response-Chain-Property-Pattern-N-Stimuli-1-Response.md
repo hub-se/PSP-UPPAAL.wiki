@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -131,3 +132,8 @@ Update the transition to EVALUATE.
 ` P --> END `
 
 ![Response Chain Until timed observer](img/ResponseChainN1_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

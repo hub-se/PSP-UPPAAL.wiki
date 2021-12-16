@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -67,3 +68,7 @@ with `A[] not ERROR`
 ![Response after Q until R timed observer](img/Response_State_Until_Timed.png)
 
 with `P_happens-->S_happens`
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

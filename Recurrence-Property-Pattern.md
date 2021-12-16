@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -84,3 +85,8 @@ After observing `Q`, the following observer reaches an `ERROR` state when `P` is
 `A[] not ERROR`
 
 ![Recurrence property state after Q until R](img/Recurrence_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -161,3 +162,7 @@ A[] END imply Z_Flag = 0
 ```
 
 ![ConstrainedResponse after Q until R timed observer](img/ResponseChainConstrained1N_State_Until_Timed.png)
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

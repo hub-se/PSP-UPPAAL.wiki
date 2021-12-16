@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -26,7 +27,7 @@ The untimed version of this pattern does not make any sense.
 ![Maximum Duration Before R](img/maximumDuration_State_Before_Timed.png)
 
 #### After Q
-`A[] (State AND c >= t1) imply not P`
+`A[] Scope imply c < t1`
 
 ![Maximum Duration After Q](img/minimumDuration_State_After_Timed.png)
 
@@ -39,3 +40,8 @@ The untimed version of this pattern does not make any sense.
 `A[] (State AND c >= t1) imply not P`
 
 ![Maximum Duration After Q until R](img/minimumDuration_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

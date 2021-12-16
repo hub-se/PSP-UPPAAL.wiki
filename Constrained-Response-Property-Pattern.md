@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -15,7 +16,7 @@
 
 ```
 P_happens --> S_happens
-A [] P_happens imply (not ZS)
+A [] P_happens imply (not ZS_holds)
 ```
 
 ![ Constrained Response Globally untimed observer](img/ResponseConstrained_State_Globally_Untimed.png)
@@ -24,17 +25,17 @@ A [] P_happens imply (not ZS)
 #### Before R
 `A[] not ERROR`
 
-![Constrained Response before R untimed observer](img/Response_State_Before_Untimed.png)
+![Constrained Response before R untimed observer](img/ResponseConstrained_State_Before_Untimed.png)
 
 
 #### After Q
 
 ```
 P_happens --> S_happens
-A [] P_happens imply (not ZS)
+A [] P_happens imply (not ZS_holds)
 ```
 
-![Constrained Response after Q untimed observer](img/Response_State_After_Untimed.png)
+![Constrained Response after Q untimed observer](img/ResponseConstrained_State_After_Untimed.png)
 
 
 #### Between Q and R
@@ -47,19 +48,19 @@ A [] P_happens imply (not ZS)
 
 ```
 P_happens --> S_happens
-A [] P_happens imply (not ZS)
+A [] P_happens imply (not ZS_holds)
 ```
 
-![Constrained Response after Q until R untimed observer](img/Response_State_Until_Untimed.png)
+![Constrained Response after Q until R untimed observer](img/ResponseConstrained_State_Until_Untimed.png)
 
 ### Timed
 
 #### Globally
-Add clock `c` to the system automaton that is reset on all transitions entering `P`. Then, we may check: `P --> S and c >= l and c <= u` where `l` is the lower and `u` is the upper time bound.
-Additionally we check
+
 
 ```
-A [] P_happens imply (not ZS)
+P_happens --> S_happens
+A [] P_happens imply ((not ZS_holds) OR c > t2)
 ```
 
 ![ Constrained Response Globally untimed observer](img/ResponseConstrained_State_Globally_Untimed.png)
@@ -79,7 +80,7 @@ P_happens --> S_happens
 A [] P_happens imply (not ZS)
 ```
 
-![Response after Q timed observer](img/Response_State_After_Timed.png)
+![Response after Q timed observer](img/ResponseConstrained_State_After_Timed.png)
 
 
 #### Between Q and R
@@ -96,4 +97,9 @@ P_happens --> S_happens
 A [] P_happens imply (not ZS)
 ```
 
-![Response after Q until R timed observer](img/Response_State_Until_Timed.png)
+![Response after Q until R timed observer](img/ResponseConstrained_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

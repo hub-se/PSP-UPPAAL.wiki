@@ -1,5 +1,6 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
+* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -15,7 +16,7 @@ An untimed version of this pattern is not applicable.
 ### Timed
 
 #### Globally
-`A[] (Scope and c <= t1) imply P`
+`A[] Scope imply P`
 
 ![Minimum Duration Globally](img/MinimumDuration_State_Globally_Timed.png)
 
@@ -25,7 +26,7 @@ An untimed version of this pattern is not applicable.
 ![Minimum Duration Before R](img/minimumDuration_State_Before_Timed.png)
 
 #### After Q
-`A[] (Scope and c <= t1) imply P`
+`A[] Scope imply P`
 
 ![Minimum Duration After Q](img/minimumDuration_State_After_Timed.png)
 
@@ -38,3 +39,8 @@ An untimed version of this pattern is not applicable.
 `A[] (State AND c <= t1) imply P`
 
 ![Minimum Duration After Q until R](img/minimumDuration_State_Until_Timed.png)
+
+
+## Event-Based Pattern
+
+See [here](Event-based-Specification-Patterns-for-UPPAAL).

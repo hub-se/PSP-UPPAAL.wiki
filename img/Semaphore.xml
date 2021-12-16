@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+chan P_reached, S_reached, Q_reached, R_reached, R_left, S_left, m;
+bool S_holds, P_holds, R_holds, Q_holds, R_held_once, Q_held_once, P_held_once, S_held_once, nxtCmt;
+int mayFire;
+</declaration>
+	<template>
+		<name x="5" y="5">noMayFire</name>
+		<declaration>// Place local declarations here.</declaration>
+		<location id="id0" x="119" y="323">
+			<name x="110" y="340">F</name>
+			<label kind="comments" x="-51" y="357">While the other automaton can go all the way to F</label>
+		</location>
+		<location id="id1" x="119" y="187">
+			<committed/>
+		</location>
+		<location id="id2" x="119" y="68">
+			<name x="136" y="42">S</name>
+			<committed/>
+		</location>
+		<location id="id3" x="119" y="-42">
+			<name x="136" y="-76">S_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id4" x="119" y="-153">
+		</location>
+		<location id="id5" x="-195" y="68">
+			<name x="-178" y="42">P</name>
+		</location>
+		<location id="id6" x="-195" y="-42">
+			<name x="-170" y="-59">P_ENTER</name>
+			<label kind="comments" x="-391" y="-85">this automaton can remain in the pseudo state P_ENTERED</label>
+			<committed/>
+		</location>
+		<location id="id7" x="-195" y="-153">
+		</location>
+		<transition>
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="119" y="238">S_left!</label>
+			<label kind="assignment" x="119" y="255">S_holds = 0</label>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id1"/>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="136" y="-8">S_reached!</label>
+			<label kind="assignment" x="136" y="8">S_holds = 1, S_held_once = 1</label>
+		</transition>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="127" y="-110">m!</label>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-178" y="-8">P_reached!</label>
+			<label kind="assignment" x="-178" y="8">P_holds = 1, P_held_once = 1</label>
+		</transition>
+		<transition>
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-187" y="-110">m?</label>
+		</transition>
+	</template>
+	<template>
+		<name>MayFire</name>
+		<location id="id8" x="119" y="187">
+			<committed/>
+		</location>
+		<location id="id9" x="119" y="323">
+			<name x="110" y="340">F</name>
+		</location>
+		<location id="id10" x="119" y="68">
+			<name x="136" y="42">S</name>
+			<committed/>
+		</location>
+		<location id="id11" x="119" y="-42">
+			<name x="136" y="-76">S_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id12" x="119" y="-153">
+		</location>
+		<location id="id13" x="-195" y="-42">
+			<name x="-170" y="-59">P_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id14" x="-195" y="68">
+			<name x="-178" y="42">P</name>
+		</location>
+		<location id="id15" x="-195" y="-153">
+		</location>
+		<transition>
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="127" y="238">S_left!</label>
+			<label kind="assignment" x="127" y="255">S_holds = 0, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id10"/>
+			<target ref="id8"/>
+			<label kind="guard" x="127" y="102">mayFire == 0</label>
+			<label kind="assignment" x="127" y="119">mayFire++</label>
+			<label kind="comments" x="-68" y="144">Here, this transition can only be enabled when P is reached</label>
+		</transition>
+		<transition>
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="136" y="-8">S_reached!</label>
+			<label kind="assignment" x="136" y="8">S_holds = 1, S_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id12"/>
+			<target ref="id11"/>
+			<label kind="guard" x="127" y="-136">mayFire == 0</label>
+			<label kind="synchronisation" x="127" y="-110">m!</label>
+			<label kind="assignment" x="127" y="-93">mayFire++</label>
+		</transition>
+		<transition>
+			<source ref="id13"/>
+			<target ref="id14"/>
+			<label kind="synchronisation" x="-178" y="-8">P_reached!</label>
+			<label kind="assignment" x="-178" y="8">P_holds = 1, P_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id15"/>
+			<target ref="id13"/>
+			<label kind="guard" x="-187" y="-136">mayFire == 0</label>
+			<label kind="synchronisation" x="-187" y="-110">m?</label>
+			<label kind="assignment" x="-187" y="-93">mayFire++</label>
+		</transition>
+	</template>
+	<template>
+		<name>noNxtCmt</name>
+		<location id="id16" x="348" y="-357">
+			<name x="365" y="-383">B</name>
+		</location>
+		<location id="id17" x="348" y="-425">
+			<name x="365" y="-442">C</name>
+			<committed/>
+		</location>
+		<location id="id18" x="348" y="-544">
+			<name x="365" y="-578">A</name>
+		</location>
+		<location id="id19" x="-26" y="-195">
+			<committed/>
+		</location>
+		<location id="id20" x="-26" y="-59">
+			<name x="-35" y="-42">F</name>
+		</location>
+		<location id="id21" x="-26" y="-314">
+			<name x="-9" y="-340">R</name>
+			<committed/>
+		</location>
+		<location id="id22" x="-26" y="-424">
+			<name x="-9" y="-458">R_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id23" x="-26" y="-535">
+		</location>
+		<location id="id24" x="-340" y="-424">
+			<name x="-315" y="-441">Q_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id25" x="-340" y="-314">
+			<name x="-323" y="-340">Q</name>
+		</location>
+		<location id="id26" x="-340" y="-535">
+		</location>
+		<transition>
+			<source ref="id16"/>
+			<target ref="id18"/>
+			<label kind="synchronisation" x="365" y="-349">R_reached?</label>
+			<nail x="450" y="-357"/>
+			<nail x="450" y="-544"/>
+		</transition>
+		<transition>
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<label kind="guard" x="221" y="-442">R_holds == 1</label>
+			<nail x="314" y="-442"/>
+			<nail x="314" y="-535"/>
+		</transition>
+		<transition>
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="guard" x="246" y="-399">R_holds == 0</label>
+		</transition>
+		<transition>
+			<source ref="id18"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="348" y="-501">Q_reached?</label>
+		</transition>
+		<transition>
+			<source ref="id19"/>
+			<target ref="id20"/>
+			<label kind="synchronisation" x="-17" y="-144">R_left!</label>
+			<label kind="assignment" x="-18" y="-127">R_holds = 0, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id21"/>
+			<target ref="id19"/>
+			<label kind="guard" x="-18" y="-280">mayFire == 0</label>
+			<label kind="assignment" x="-18" y="-263">mayFire++</label>
+		</transition>
+		<transition>
+			<source ref="id22"/>
+			<target ref="id21"/>
+			<label kind="synchronisation" x="-9" y="-390">R_reached!</label>
+			<label kind="assignment" x="-9" y="-374">R_holds = 1, R_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id23"/>
+			<target ref="id22"/>
+			<label kind="guard" x="-18" y="-518">mayFire == 0</label>
+			<label kind="synchronisation" x="-18" y="-492">m!</label>
+			<label kind="assignment" x="-18" y="-475">mayFire++</label>
+		</transition>
+		<transition>
+			<source ref="id24"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="-323" y="-391">Q_reached!</label>
+			<label kind="assignment" x="-323" y="-374">Q_holds = 1, Q_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id26"/>
+			<target ref="id24"/>
+			<label kind="guard" x="-332" y="-518">mayFire == 0</label>
+			<label kind="synchronisation" x="-332" y="-492">m?</label>
+			<label kind="assignment" x="-332" y="-475">mayFire++</label>
+		</transition>
+	</template>
+	<template>
+		<name>nxtCmt</name>
+		<location id="id27" x="348" y="-425">
+			<name x="365" y="-450">C</name>
+			<committed/>
+		</location>
+		<location id="id28" x="348" y="-544">
+			<name x="365" y="-578">A</name>
+		</location>
+		<location id="id29" x="348" y="-314">
+			<name x="365" y="-340">B</name>
+		</location>
+		<location id="id30" x="-26" y="-195">
+			<committed/>
+		</location>
+		<location id="id31" x="-26" y="-59">
+			<name x="-35" y="-42">F</name>
+		</location>
+		<location id="id32" x="-26" y="-314">
+			<name x="-9" y="-340">R</name>
+			<committed/>
+		</location>
+		<location id="id33" x="-26" y="-424">
+			<name x="-9" y="-458">R_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id34" x="-26" y="-535">
+		</location>
+		<location id="id35" x="-340" y="-424">
+			<name x="-315" y="-441">Q_ENTER</name>
+			<committed/>
+		</location>
+		<location id="id36" x="-340" y="-314">
+			<name x="-323" y="-340">Q</name>
+		</location>
+		<location id="id37" x="-340" y="-535">
+		</location>
+		<transition>
+			<source ref="id29"/>
+			<target ref="id28"/>
+			<label kind="synchronisation" x="365" y="-306">R_reached?</label>
+			<nail x="450" y="-314"/>
+			<nail x="450" y="-544"/>
+		</transition>
+		<transition>
+			<source ref="id27"/>
+			<target ref="id28"/>
+			<label kind="guard" x="221" y="-442">R_holds == 1</label>
+			<label kind="assignment" x="221" y="-425">nxtCmt = 0</label>
+			<nail x="314" y="-442"/>
+			<nail x="314" y="-535"/>
+		</transition>
+		<transition>
+			<source ref="id27"/>
+			<target ref="id29"/>
+			<label kind="guard" x="246" y="-399">R_holds == 0</label>
+			<label kind="assignment" x="263" y="-382">nxtCmt = 0</label>
+		</transition>
+		<transition>
+			<source ref="id28"/>
+			<target ref="id27"/>
+			<label kind="synchronisation" x="348" y="-501">Q_reached?</label>
+			<label kind="assignment" x="348" y="-484">nxtCmt = 1</label>
+		</transition>
+		<transition>
+			<source ref="id30"/>
+			<target ref="id31"/>
+			<label kind="guard" x="-17" y="-161">!nxtCmt</label>
+			<label kind="synchronisation" x="-17" y="-144">R_left!</label>
+			<label kind="assignment" x="-18" y="-127">R_holds = 0, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id32"/>
+			<target ref="id30"/>
+			<label kind="guard" x="-18" y="-280">mayFire == 0  &amp;&amp;
+!nxtCmt</label>
+			<label kind="assignment" x="-17" y="-246">mayFire++</label>
+		</transition>
+		<transition>
+			<source ref="id33"/>
+			<target ref="id32"/>
+			<label kind="guard" x="-8" y="-408">!nxtCmt</label>
+			<label kind="synchronisation" x="-9" y="-390">R_reached!</label>
+			<label kind="assignment" x="-9" y="-374">R_holds = 1, R_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id34"/>
+			<target ref="id33"/>
+			<label kind="guard" x="-18" y="-518">mayFire == 0 &amp;&amp;
+!nxtCmt</label>
+			<label kind="synchronisation" x="-18" y="-492">m!</label>
+			<label kind="assignment" x="-18" y="-475">mayFire++</label>
+		</transition>
+		<transition>
+			<source ref="id35"/>
+			<target ref="id36"/>
+			<label kind="guard" x="-323" y="-408">!nxtCmt</label>
+			<label kind="synchronisation" x="-323" y="-391">Q_reached!</label>
+			<label kind="assignment" x="-323" y="-374">Q_holds = 1, Q_held_once = 1, 
+mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id37"/>
+			<target ref="id35"/>
+			<label kind="guard" x="-332" y="-518">mayFire == 0 &amp;&amp;
+!nxtCmt</label>
+			<label kind="synchronisation" x="-331" y="-484">m?</label>
+			<label kind="assignment" x="-331" y="-467">mayFire++</label>
+		</transition>
+	</template>
+	<system>p = noMayFire();
+system p;</system>
+	<queries>
+	</queries>
+</nta>

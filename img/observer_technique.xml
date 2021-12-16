@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+
+chan a_reached;
+
+
+chan s_AP, s_BP, s_PC, s_PD;
+bool g_AP, g_BP, g_PC, g_PD;
+bool u_AP, u_BP, u_PC, u_PD;
+bool inv_A, inv_B, inv_P, inv_C, inv_D;
+broadcast chan P_reached, P_left;
+bool P_holds = 0;
+bool P_held_once = 0;
+bool nxtCmt; 
+int mayFire;</declaration>
+	<template>
+		<name x="5" y="5">observer_tachnique_sample</name>
+		<declaration>// Place local declarations here.</declaration>
+		<location id="id0" x="-119" y="-76">
+		</location>
+		<location id="id1" x="-187" y="-76">
+		</location>
+		<location id="id2" x="-153" y="-136">
+			<name x="-136" y="-144">a</name>
+		</location>
+		<location id="id3" x="-153" y="-195">
+			<committed/>
+		</location>
+		<location id="id4" x="-93" y="-263">
+		</location>
+		<location id="id5" x="-153" y="-263">
+		</location>
+		<location id="id6" x="-221" y="-263">
+		</location>
+		<location id="id7" x="-408" y="-85">
+		</location>
+		<location id="id8" x="-493" y="-85">
+		</location>
+		<location id="id9" x="-450" y="-144">
+			<name x="-433" y="-152">a</name>
+		</location>
+		<location id="id10" x="-450" y="-263">
+		</location>
+		<location id="id11" x="-510" y="-263">
+		</location>
+		<location id="id12" x="-391" y="-263">
+		</location>
+		<transition>
+			<source ref="id4"/>
+			<target ref="id3"/>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id0"/>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id3"/>
+		</transition>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id1"/>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="-144" y="-178">a_reached!</label>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id3"/>
+		</transition>
+		<transition>
+			<source ref="id12"/>
+			<target ref="id9"/>
+		</transition>
+		<transition>
+			<source ref="id10"/>
+			<target ref="id9"/>
+		</transition>
+		<transition>
+			<source ref="id9"/>
+			<target ref="id7"/>
+		</transition>
+		<transition>
+			<source ref="id9"/>
+			<target ref="id8"/>
+		</transition>
+		<transition>
+			<source ref="id11"/>
+			<target ref="id9"/>
+		</transition>
+	</template>
+	<template>
+		<name>observer_technique_spec</name>
+		<location id="id13" x="-279" y="-280">
+			<name x="-262" y="-306">P_LEFTTO_D</name>
+			<label kind="invariant" x="-255" y="-289">inv_D</label>
+			<committed/>
+		</location>
+		<location id="id14" x="-390" y="-280">
+			<name x="-492" y="-306">P_LEFTTO_C</name>
+			<label kind="invariant" x="-442" y="-289">inv_C</label>
+			<committed/>
+		</location>
+		<location id="id15" x="-331" y="-535">
+			<name x="-416" y="-544">P_ENTER</name>
+			<label kind="invariant" x="-314" y="-544">inv_P</label>
+			<committed/>
+		</location>
+		<location id="id16" x="-637" y="-348">
+			<name x="-646" y="-331">D</name>
+			<label kind="invariant" x="-620" y="-357">inv_D</label>
+		</location>
+		<location id="id17" x="-765" y="-348">
+			<name x="-765" y="-331">C</name>
+			<label kind="invariant" x="-824" y="-357">inv_C</label>
+		</location>
+		<location id="id18" x="-697" y="-476">
+			<name x="-731" y="-484">P</name>
+			<label kind="invariant" x="-671" y="-484">inv_P</label>
+		</location>
+		<location id="id19" x="-646" y="-586">
+			<name x="-646" y="-620">B</name>
+			<label kind="invariant" x="-629" y="-595">inv_B</label>
+		</location>
+		<location id="id20" x="-765" y="-586">
+			<name x="-775" y="-620">A</name>
+			<label kind="invariant" x="-816" y="-595">inv_A</label>
+		</location>
+		<location id="id21" x="-331" y="-442">
+			<name x="-365" y="-450">P</name>
+			<label kind="invariant" x="-305" y="-450">inv_P</label>
+		</location>
+		<location id="id22" x="-280" y="-195">
+			<name x="-289" y="-178">D</name>
+			<label kind="invariant" x="-263" y="-204">inv_D</label>
+		</location>
+		<location id="id23" x="-391" y="-195">
+			<name x="-391" y="-178">C</name>
+			<label kind="invariant" x="-450" y="-204">inv_C</label>
+		</location>
+		<location id="id24" x="-280" y="-688">
+			<name x="-280" y="-722">B</name>
+			<label kind="invariant" x="-263" y="-697">inv_B</label>
+		</location>
+		<location id="id25" x="-382" y="-688">
+			<name x="-392" y="-722">A</name>
+			<label kind="invariant" x="-433" y="-697">inv_A</label>
+		</location>
+		<transition>
+			<source ref="id13"/>
+			<target ref="id22"/>
+			<label kind="guard" x="-272" y="-263">!nxtCmt</label>
+			<label kind="synchronisation" x="-271" y="-246">P_left!</label>
+			<label kind="assignment" x="-271" y="-229">mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id14"/>
+			<target ref="id23"/>
+			<label kind="guard" x="-459" y="-263">!nxtCmt</label>
+			<label kind="synchronisation" x="-441" y="-246">P_left!</label>
+			<label kind="assignment" x="-483" y="-229">mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id15"/>
+			<target ref="id21"/>
+			<label kind="guard" x="-323" y="-518">!nxtCmt</label>
+			<label kind="synchronisation" x="-323" y="-501">P_reached!</label>
+			<label kind="assignment" x="-323" y="-484">mayFire--</label>
+		</transition>
+		<transition>
+			<source ref="id18"/>
+			<target ref="id16"/>
+			<label kind="guard" x="-671" y="-450">g_PD</label>
+			<label kind="synchronisation" x="-663" y="-433">s_PD</label>
+			<label kind="assignment" x="-654" y="-416">u_PD</label>
+		</transition>
+		<transition>
+			<source ref="id18"/>
+			<target ref="id17"/>
+			<label kind="guard" x="-756" y="-450">g_PC</label>
+			<label kind="synchronisation" x="-765" y="-433">s_PC</label>
+			<label kind="assignment" x="-773" y="-416">u_PC</label>
+		</transition>
+		<transition>
+			<source ref="id19"/>
+			<target ref="id18"/>
+			<label kind="guard" x="-654" y="-561">g_BP</label>
+			<label kind="synchronisation" x="-663" y="-544">s_BP</label>
+			<label kind="assignment" x="-671" y="-527">u_BP</label>
+		</transition>
+		<transition>
+			<source ref="id20"/>
+			<target ref="id18"/>
+			<label kind="guard" x="-782" y="-561">g_AP</label>
+			<label kind="synchronisation" x="-773" y="-544">s_AP</label>
+			<label kind="assignment" x="-765" y="-527">u_AP</label>
+		</transition>
+		<transition>
+			<source ref="id21"/>
+			<target ref="id13"/>
+			<label kind="guard" x="-297" y="-433">g_PD 
+&amp;&amp; mayFire == 0 
+&amp;&amp; !nxtCmt</label>
+			<label kind="synchronisation" x="-297" y="-382">s_PD</label>
+			<label kind="assignment" x="-289" y="-365">u_PD, mayFire++,
+P_holds = 0</label>
+		</transition>
+		<transition>
+			<source ref="id21"/>
+			<target ref="id14"/>
+			<label kind="guard" x="-467" y="-433">g_PC 
+&amp;&amp; mayFire == 0
+&amp;&amp; !nxtCmt</label>
+			<label kind="synchronisation" x="-399" y="-382">s_PC</label>
+			<label kind="assignment" x="-493" y="-365">u_PC, mayFire++, 
+P_holds = 0</label>
+		</transition>
+		<transition>
+			<source ref="id24"/>
+			<target ref="id15"/>
+			<label kind="guard" x="-280" y="-671">g_BP
+&amp;&amp; mayFire == 0
+&amp;&amp; !nxtCmt</label>
+			<label kind="synchronisation" x="-297" y="-620">s_BP</label>
+			<label kind="assignment" x="-306" y="-603">u_BP, mayFire++, 
+P_holds = 1, 
+P_held_once = 1</label>
+		</transition>
+		<transition>
+			<source ref="id25"/>
+			<target ref="id15"/>
+			<label kind="guard" x="-493" y="-663">g_AP
+&amp;&amp; mayFire == 0
+&amp;&amp; !nxtCmt</label>
+			<label kind="synchronisation" x="-399" y="-620">s_AP</label>
+			<label kind="assignment" x="-476" y="-603">u_AP, mayFire++, 
+P_holds = 1, 
+P_held_once = 1</label>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+Process = Template();
+// List one or more processes to be composed into a system.
+system Process;
+    </system>
+	<queries>
+	</queries>
+</nta>

@@ -1,0 +1,1863 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+chan P;
+bool P;</declaration>
+	<template>
+		<name x="5" y="5">Absence_Globally_Untimed</name>
+		<declaration>// Place local declarations here.</declaration>
+		<location id="id0" x="76" y="-110">
+			<name x="51" y="-144">ERROR</name>
+		</location>
+		<location id="id1" x="-51" y="-110">
+		</location>
+		<init ref="id1"/>
+		<transition>
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="0" y="-127">P?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Globally_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S</parameter>
+		<location id="id2" x="119" y="0">
+			<name x="136" y="-8">end</name>
+		</location>
+		<location id="id3" x="0" y="0">
+			<name x="-51" y="-8">start</name>
+		</location>
+		<init ref="id3"/>
+		<transition>
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="51" y="34">S?</label>
+			<nail x="59" y="34"/>
+		</transition>
+		<transition>
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="51" y="-59">P?</label>
+			<nail x="59" y="-42"/>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Globally_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S</parameter>
+		<declaration>int min = 2;
+int max = 5;
+clock c;</declaration>
+		<location id="id4" x="204" y="-17">
+			<name x="221" y="-25">ERROR</name>
+		</location>
+		<location id="id5" x="93" y="-17">
+			<label kind="invariant" x="51" y="-51">c &lt;= max</label>
+		</location>
+		<location id="id6" x="-42" y="-17">
+			<label kind="invariant" x="-76" y="-51">c &lt;= min</label>
+		</location>
+		<location id="id7" x="-170" y="-17">
+		</location>
+		<init ref="id7"/>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-51" y="76">S?</label>
+			<nail x="-42" y="76"/>
+		</transition>
+		<transition>
+			<source ref="id5"/>
+			<target ref="id4"/>
+			<label kind="guard" x="110" y="-17">c == max</label>
+		</transition>
+		<transition>
+			<source ref="id6"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-17" y="-17">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-144" y="-34">P?</label>
+			<label kind="assignment" x="-144" y="-17">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Before_R_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R</parameter>
+		<location id="id8" x="85" y="68">
+			<name x="68" y="85">ERROR</name>
+		</location>
+		<location id="id9" x="0" y="68">
+		</location>
+		<location id="id10" x="85" y="0">
+		</location>
+		<location id="id11" x="0" y="0">
+		</location>
+		<init ref="id11"/>
+		<transition>
+			<source ref="id10"/>
+			<target ref="id11"/>
+			<label kind="synchronisation" x="34" y="25">S?</label>
+			<nail x="42" y="25"/>
+		</transition>
+		<transition>
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="34" y="-59">P?</label>
+			<nail x="42" y="-42"/>
+		</transition>
+		<transition>
+			<source ref="id10"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="85" y="25">R?</label>
+		</transition>
+		<transition>
+			<source ref="id11"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="-17" y="25">R?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Before_R_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R</parameter>
+		<declaration>int max = 6;
+int min =2;
+clock c;</declaration>
+		<location id="id12" x="-187" y="26">
+			<name x="-204" y="42">done</name>
+		</location>
+		<location id="id13" x="187" y="-42">
+			<name x="204" y="-51">ERROR</name>
+		</location>
+		<location id="id14" x="102" y="-42">
+			<name x="93" y="-68">m.E.</name>
+		</location>
+		<location id="id15" x="0" y="-42">
+			<label kind="invariant" x="-34" y="-76">c &lt;= max</label>
+		</location>
+		<location id="id16" x="-111" y="-42">
+			<label kind="invariant" x="-144" y="-76">c &lt;= min</label>
+		</location>
+		<location id="id17" x="-187" y="-42">
+		</location>
+		<init ref="id17"/>
+		<transition>
+			<source ref="id15"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="-169" y="-119">S?</label>
+			<nail x="0" y="-102"/>
+			<nail x="-187" y="-102"/>
+		</transition>
+		<transition>
+			<source ref="id15"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="18" y="0">R?</label>
+			<nail x="0" y="17"/>
+			<nail x="170" y="17"/>
+		</transition>
+		<transition>
+			<source ref="id16"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="-92" y="17">R?</label>
+			<nail x="-110" y="34"/>
+			<nail x="187" y="34"/>
+		</transition>
+		<transition>
+			<source ref="id14"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="127" y="-59">R?</label>
+		</transition>
+		<transition>
+			<source ref="id15"/>
+			<target ref="id14"/>
+			<label kind="guard" x="17" y="-42">c == max</label>
+		</transition>
+		<transition>
+			<source ref="id16"/>
+			<target ref="id15"/>
+			<label kind="guard" x="-93" y="-42">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="synchronisation" x="-169" y="-59">P?</label>
+		</transition>
+		<transition>
+			<source ref="id17"/>
+			<target ref="id12"/>
+			<label kind="synchronisation" x="-187" y="-25">R?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_After_Q_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q</parameter>
+		<location id="id18" x="102" y="-25">
+			<name x="119" y="-34">end</name>
+		</location>
+		<location id="id19" x="-26" y="-25">
+			<name x="-8" y="-34">start</name>
+		</location>
+		<location id="id20" x="-119" y="-25">
+		</location>
+		<init ref="id20"/>
+		<transition>
+			<source ref="id18"/>
+			<target ref="id19"/>
+			<label kind="synchronisation" x="76" y="-8">S?</label>
+			<nail x="42" y="25"/>
+		</transition>
+		<transition>
+			<source ref="id19"/>
+			<target ref="id18"/>
+			<label kind="synchronisation" x="-8" y="-63">P?</label>
+			<nail x="42" y="-68"/>
+		</transition>
+		<transition>
+			<source ref="id20"/>
+			<target ref="id19"/>
+			<label kind="synchronisation" x="-101" y="-42">Q?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_After_Q_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id21" x="229" y="0">
+		</location>
+		<location id="id22" x="136" y="0">
+			<label kind="invariant" x="102" y="-34">c &lt;= max</label>
+		</location>
+		<location id="id23" x="25" y="0">
+			<label kind="invariant" x="-8" y="-34">c &lt;= min</label>
+		</location>
+		<location id="id24" x="-110" y="0">
+			<name x="-127" y="-34">start</name>
+		</location>
+		<location id="id25" x="-204" y="0">
+		</location>
+		<init ref="id25"/>
+		<transition>
+			<source ref="id22"/>
+			<target ref="id24"/>
+			<label kind="synchronisation" x="-92" y="59">S?</label>
+			<nail x="136" y="76"/>
+			<nail x="-110" y="76"/>
+		</transition>
+		<transition>
+			<source ref="id22"/>
+			<target ref="id21"/>
+			<label kind="guard" x="153" y="8">c == max</label>
+		</transition>
+		<transition>
+			<source ref="id23"/>
+			<target ref="id22"/>
+			<label kind="guard" x="42" y="0">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id24"/>
+			<target ref="id23"/>
+			<label kind="synchronisation" x="-92" y="-17">P?</label>
+			<label kind="assignment" x="-92" y="0">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id25"/>
+			<target ref="id24"/>
+			<label kind="synchronisation" x="-186" y="-17">Q?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Between_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R, broadcast chan &amp;Q</parameter>
+		<location id="id26" x="127" y="-17">
+			<name x="144" y="-25">ERROR</name>
+		</location>
+		<location id="id27" x="51" y="-17">
+			<name x="41" y="-51">end</name>
+		</location>
+		<location id="id28" x="-51" y="-17">
+			<name x="-61" y="-51">start</name>
+		</location>
+		<location id="id29" x="-153" y="-17">
+		</location>
+		<init ref="id29"/>
+		<transition>
+			<source ref="id27"/>
+			<target ref="id28"/>
+			<label kind="synchronisation" x="-8" y="-8">S?</label>
+			<nail x="0" y="17"/>
+		</transition>
+		<transition>
+			<source ref="id28"/>
+			<target ref="id27"/>
+			<label kind="synchronisation" x="-8" y="-51">P?</label>
+			<nail x="0" y="-59"/>
+		</transition>
+		<transition>
+			<source ref="id28"/>
+			<target ref="id29"/>
+			<label kind="synchronisation" x="-110" y="-8">R?</label>
+			<nail x="-102" y="17"/>
+		</transition>
+		<transition>
+			<source ref="id29"/>
+			<target ref="id28"/>
+			<label kind="synchronisation" x="-110" y="-51">Q?</label>
+			<nail x="-102" y="-59"/>
+		</transition>
+		<transition>
+			<source ref="id27"/>
+			<target ref="id26"/>
+			<label kind="synchronisation" x="69" y="-34">R?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Between_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R, broadcast chan &amp;Q</parameter>
+		<declaration>int min =2;
+int max = 6;
+clock c;</declaration>
+		<location id="id30" x="144" y="-127">
+			<name x="161" y="-136">ERROR</name>
+		</location>
+		<location id="id31" x="51" y="-127">
+		</location>
+		<location id="id32" x="-51" y="-127">
+			<label kind="invariant" x="-85" y="-161">c &lt;= max</label>
+		</location>
+		<location id="id33" x="-170" y="-127">
+			<label kind="invariant" x="-204" y="-119">c &lt;= min</label>
+		</location>
+		<location id="id34" x="-297" y="-127">
+		</location>
+		<location id="id35" x="-442" y="-127">
+		</location>
+		<init ref="id35"/>
+		<transition>
+			<source ref="id32"/>
+			<target ref="id30"/>
+			<label kind="synchronisation" x="-33" y="-221">R?</label>
+			<nail x="-51" y="-204"/>
+			<nail x="127" y="-204"/>
+		</transition>
+		<transition>
+			<source ref="id33"/>
+			<target ref="id30"/>
+			<label kind="synchronisation" x="-17" y="-255">R?</label>
+			<nail x="-170" y="-221"/>
+			<nail x="144" y="-221"/>
+		</transition>
+		<transition>
+			<source ref="id32"/>
+			<target ref="id34"/>
+			<label kind="synchronisation" x="-178" y="-34">S?</label>
+			<nail x="-170" y="-34"/>
+		</transition>
+		<transition>
+			<source ref="id34"/>
+			<target ref="id33"/>
+			<label kind="synchronisation" x="-263" y="-144">P?</label>
+			<label kind="assignment" x="-272" y="-127">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id34"/>
+			<target ref="id35"/>
+			<label kind="synchronisation" x="-374" y="-85">R?</label>
+			<nail x="-365" y="-85"/>
+		</transition>
+		<transition>
+			<source ref="id35"/>
+			<target ref="id34"/>
+			<label kind="synchronisation" x="-374" y="-195">Q?</label>
+			<nail x="-365" y="-178"/>
+		</transition>
+		<transition>
+			<source ref="id33"/>
+			<target ref="id32"/>
+			<label kind="guard" x="-144" y="-144">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id31"/>
+			<target ref="id30"/>
+			<label kind="synchronisation" x="69" y="-144">R?</label>
+		</transition>
+		<transition>
+			<source ref="id32"/>
+			<target ref="id31"/>
+			<label kind="guard" x="-34" y="-119">c == max</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Until_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id36" x="161" y="-25">
+		</location>
+		<location id="id37" x="-161" y="-25">
+			<label kind="invariant" x="-187" y="-8">c &lt;= min</label>
+		</location>
+		<location id="id38" x="-331" y="-25">
+		</location>
+		<location id="id39" x="-493" y="-25">
+		</location>
+		<location id="id40" x="-8" y="-25">
+			<label kind="invariant" x="-42" y="-59">c &lt;= max</label>
+		</location>
+		<init ref="id39"/>
+		<transition>
+			<source ref="id40"/>
+			<target ref="id38"/>
+			<label kind="synchronisation" x="-170" y="85">S?</label>
+			<nail x="-161" y="85"/>
+		</transition>
+		<transition>
+			<source ref="id37"/>
+			<target ref="id36"/>
+			<label kind="synchronisation" x="-143" y="-153">R?</label>
+			<nail x="-161" y="-136"/>
+			<nail x="161" y="-136"/>
+		</transition>
+		<transition>
+			<source ref="id40"/>
+			<target ref="id36"/>
+			<label kind="synchronisation" x="85" y="25">R?</label>
+			<nail x="93" y="25"/>
+		</transition>
+		<transition>
+			<source ref="id38"/>
+			<target ref="id39"/>
+			<label kind="synchronisation" x="-416" y="25">R?</label>
+			<nail x="-408" y="25"/>
+		</transition>
+		<transition>
+			<source ref="id40"/>
+			<target ref="id36"/>
+			<label kind="guard" x="34" y="-42">c == max</label>
+		</transition>
+		<transition>
+			<source ref="id37"/>
+			<target ref="id40"/>
+			<label kind="guard" x="-127" y="-51">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id38"/>
+			<target ref="id37"/>
+			<label kind="synchronisation" x="-289" y="-42">P?</label>
+			<label kind="assignment" x="-289" y="-25">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id39"/>
+			<target ref="id38"/>
+			<label kind="synchronisation" x="-416" y="-102">Q?</label>
+			<nail x="-408" y="-85"/>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Until_Event_Untimed</name>
+		<location id="id41" x="0" y="0">
+		</location>
+		<init ref="id41"/>
+	</template>
+	<template>
+		<name>Precedence_Globally_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P</parameter>
+		<location id="id42" x="161" y="0">
+			<name x="187" y="-25">MIGHT_BE_ERROR</name>
+		</location>
+		<location id="id43" x="0" y="0">
+		</location>
+		<init ref="id43"/>
+		<transition>
+			<source ref="id43"/>
+			<target ref="id42"/>
+			<label kind="synchronisation" x="18" y="-17">P?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Before_R_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R</parameter>
+		<location id="id44" x="153" y="119">
+			<name x="170" y="102">ERROR</name>
+		</location>
+		<location id="id45" x="17" y="119">
+		</location>
+		<location id="id46" x="-144" y="195">
+			<name x="-161" y="204">done</name>
+		</location>
+		<location id="id47" x="-144" y="119">
+		</location>
+		<init ref="id47"/>
+		<transition>
+			<source ref="id45"/>
+			<target ref="id44"/>
+			<label kind="synchronisation" x="35" y="102">R?</label>
+		</transition>
+		<transition>
+			<source ref="id47"/>
+			<target ref="id45"/>
+			<label kind="synchronisation" x="-126" y="102">P?</label>
+		</transition>
+		<transition>
+			<source ref="id47"/>
+			<target ref="id46"/>
+			<label kind="synchronisation" x="-144" y="140">S?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_After_Q_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q</parameter>
+		<location id="id48" x="289" y="0">
+			<name x="289" y="-34">ERROR</name>
+		</location>
+		<location id="id49" x="144" y="0">
+		</location>
+		<location id="id50" x="144" y="68">
+			<name x="136" y="85">done</name>
+		</location>
+		<location id="id51" x="0" y="0">
+		</location>
+		<init ref="id51"/>
+		<transition>
+			<source ref="id49"/>
+			<target ref="id48"/>
+			<label kind="synchronisation" x="162" y="-17">P?</label>
+		</transition>
+		<transition>
+			<source ref="id49"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="144" y="17">S?</label>
+		</transition>
+		<transition>
+			<source ref="id51"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="68" y="17">S?</label>
+		</transition>
+		<transition>
+			<source ref="id51"/>
+			<target ref="id49"/>
+			<label kind="synchronisation" x="18" y="-17">Q?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Until_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<location id="id52" x="170" y="93">
+			<name x="178" y="68">ERROR</name>
+		</location>
+		<location id="id53" x="0" y="93">
+		</location>
+		<location id="id54" x="170" y="0">
+		</location>
+		<location id="id55" x="0" y="0">
+		</location>
+		<init ref="id55"/>
+		<transition>
+			<source ref="id54"/>
+			<target ref="id52"/>
+			<label kind="synchronisation" x="170" y="34">P?</label>
+		</transition>
+		<transition>
+			<source ref="id54"/>
+			<target ref="id53"/>
+			<label kind="synchronisation" x="25" y="51">S?</label>
+		</transition>
+		<transition>
+			<source ref="id55"/>
+			<target ref="id53"/>
+			<label kind="synchronisation" x="-17" y="51">S?</label>
+		</transition>
+		<transition>
+			<source ref="id54"/>
+			<target ref="id55"/>
+			<label kind="synchronisation" x="76" y="0">R?</label>
+			<nail x="85" y="25"/>
+		</transition>
+		<transition>
+			<source ref="id55"/>
+			<target ref="id54"/>
+			<label kind="synchronisation" x="76" y="-68">Q?</label>
+			<nail x="85" y="-51"/>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Between_Event_Untimed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<location id="id56" x="-323" y="-110">
+		</location>
+		<location id="id57" x="93" y="-204">
+			<name x="102" y="-229">ERROR</name>
+		</location>
+		<location id="id58" x="-76" y="-204">
+		</location>
+		<location id="id59" x="-238" y="-204">
+		</location>
+		<location id="id60" x="-391" y="-204">
+		</location>
+		<init ref="id60"/>
+		<transition>
+			<source ref="id58"/>
+			<target ref="id57"/>
+			<label kind="synchronisation" x="-34" y="-221">R?</label>
+		</transition>
+		<transition>
+			<source ref="id59"/>
+			<target ref="id58"/>
+			<label kind="synchronisation" x="-161" y="-221">P?</label>
+		</transition>
+		<transition>
+			<source ref="id59"/>
+			<target ref="id60"/>
+			<label kind="synchronisation" x="-323" y="-221">R?</label>
+		</transition>
+		<transition>
+			<source ref="id60"/>
+			<target ref="id59"/>
+			<label kind="synchronisation" x="-323" y="-280">Q?</label>
+			<nail x="-314" y="-263"/>
+		</transition>
+		<transition>
+			<source ref="id59"/>
+			<target ref="id56"/>
+			<label kind="synchronisation" x="-280" y="-161">S?</label>
+		</transition>
+		<transition>
+			<source ref="id60"/>
+			<target ref="id56"/>
+			<label kind="synchronisation" x="-374" y="-161">S?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Globally_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id61" x="0" y="93">
+			<name x="8" y="68">ERROR</name>
+		</location>
+		<location id="id62" x="272" y="0">
+			<label kind="invariant" x="238" y="8">c &lt;= max</label>
+		</location>
+		<location id="id63" x="127" y="0">
+			<label kind="invariant" x="85" y="-34">c &lt;= min</label>
+		</location>
+		<location id="id64" x="0" y="0">
+		</location>
+		<init ref="id64"/>
+		<transition>
+			<source ref="id63"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="102" y="76">P?</label>
+			<nail x="127" y="93"/>
+		</transition>
+		<transition>
+			<source ref="id62"/>
+			<target ref="id64"/>
+			<label kind="guard" x="85" y="-110">c == max</label>
+			<nail x="272" y="-85"/>
+			<nail x="0" y="-85"/>
+		</transition>
+		<transition>
+			<source ref="id64"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="8" y="34">P?</label>
+		</transition>
+		<transition>
+			<source ref="id63"/>
+			<target ref="id62"/>
+			<label kind="guard" x="161" y="-17">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id64"/>
+			<target ref="id63"/>
+			<label kind="synchronisation" x="34" y="-17">S?</label>
+			<label kind="assignment" x="34" y="0">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Before_R_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;R</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id65" x="-246" y="-59">
+			<name x="-263" y="-51">done</name>
+		</location>
+		<location id="id66" x="-144" y="-136">
+			<label kind="invariant" x="-178" y="-119">c &lt;= max</label>
+		</location>
+		<location id="id67" x="-246" y="0">
+			<name x="-272" y="17">ERROR</name>
+		</location>
+		<location id="id68" x="-382" y="0">
+		</location>
+		<location id="id69" x="-246" y="-136">
+			<label kind="invariant" x="-272" y="-170">c &lt;= min</label>
+		</location>
+		<location id="id70" x="-382" y="-136">
+		</location>
+		<init ref="id70"/>
+		<transition>
+			<source ref="id69"/>
+			<target ref="id67"/>
+			<label kind="synchronisation" x="-93" y="-17">P?</label>
+			<nail x="-93" y="0"/>
+		</transition>
+		<transition>
+			<source ref="id66"/>
+			<target ref="id65"/>
+			<label kind="synchronisation" x="-229" y="-76">R?</label>
+		</transition>
+		<transition>
+			<source ref="id69"/>
+			<target ref="id65"/>
+			<label kind="synchronisation" x="-246" y="-114">R?</label>
+		</transition>
+		<transition>
+			<source ref="id70"/>
+			<target ref="id65"/>
+			<label kind="synchronisation" x="-314" y="-85">R?</label>
+		</transition>
+		<transition>
+			<source ref="id66"/>
+			<target ref="id70"/>
+			<label kind="guard" x="-314" y="-246">c == max</label>
+			<nail x="-144" y="-229"/>
+			<nail x="-382" y="-229"/>
+		</transition>
+		<transition>
+			<source ref="id69"/>
+			<target ref="id66"/>
+			<label kind="guard" x="-229" y="-153">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id69"/>
+			<target ref="id70"/>
+		</transition>
+		<transition>
+			<source ref="id70"/>
+			<target ref="id69"/>
+			<label kind="synchronisation" x="-314" y="-204">S?</label>
+			<label kind="assignment" x="-323" y="-178">c = 0</label>
+			<nail x="-306" y="-187"/>
+		</transition>
+		<transition>
+			<source ref="id68"/>
+			<target ref="id67"/>
+			<label kind="synchronisation" x="-348" y="-25">R?</label>
+		</transition>
+		<transition>
+			<source ref="id70"/>
+			<target ref="id68"/>
+			<label kind="synchronisation" x="-382" y="-123">P?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_After_Q_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id71" x="-348" y="17">
+			<name x="-374" y="34">ERROR</name>
+		</location>
+		<location id="id72" x="-399" y="-85">
+		</location>
+		<location id="id73" x="-170" y="-85">
+			<label kind="invariant" x="-195" y="-68">c &lt;= max</label>
+		</location>
+		<location id="id74" x="-281" y="-85">
+			<label kind="invariant" x="-289" y="-68">c &lt;= min</label>
+		</location>
+		<location id="id75" x="-170" y="-204">
+			<label kind="invariant" x="-204" y="-238">c &lt;= max</label>
+		</location>
+		<location id="id76" x="-280" y="-204">
+			<label kind="invariant" x="-314" y="-238">c &lt;= min</label>
+		</location>
+		<location id="id77" x="-399" y="-204">
+		</location>
+		<init ref="id77"/>
+		<transition>
+			<source ref="id74"/>
+			<target ref="id71"/>
+			<label kind="synchronisation" x="-330" y="-51">P?</label>
+		</transition>
+		<transition>
+			<source ref="id72"/>
+			<target ref="id71"/>
+			<label kind="synchronisation" x="-373" y="-51">P?</label>
+		</transition>
+		<transition>
+			<source ref="id75"/>
+			<target ref="id77"/>
+			<label kind="guard" x="-289" y="-289">c == max</label>
+			<nail x="-102" y="-204"/>
+			<nail x="-102" y="-272"/>
+			<nail x="-399" y="-272"/>
+		</transition>
+		<transition>
+			<source ref="id73"/>
+			<target ref="id72"/>
+			<label kind="guard" x="-289" y="76">c == max</label>
+			<nail x="-102" y="-85"/>
+			<nail x="-101" y="94"/>
+			<nail x="-398" y="94"/>
+		</transition>
+		<transition>
+			<source ref="id74"/>
+			<target ref="id73"/>
+			<label kind="guard" x="-264" y="-102">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id72"/>
+			<target ref="id74"/>
+			<label kind="synchronisation" x="-366" y="-102">S?</label>
+			<label kind="assignment" x="-366" y="-85">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id75"/>
+			<target ref="id73"/>
+			<label kind="synchronisation" x="-169" y="-140">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id76"/>
+			<target ref="id74"/>
+			<label kind="synchronisation" x="-280" y="-140">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id77"/>
+			<target ref="id72"/>
+			<label kind="synchronisation" x="-398" y="-140">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id76"/>
+			<target ref="id75"/>
+			<label kind="guard" x="-263" y="-204">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id77"/>
+			<target ref="id76"/>
+			<label kind="synchronisation" x="-365" y="-221">S?</label>
+			<label kind="assignment" x="-365" y="-204">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Until_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id78" x="-357" y="34">
+			<name x="-382" y="51">ERROR</name>
+		</location>
+		<location id="id79" x="-144" y="-42">
+			<label kind="invariant" x="-127" y="-51">c &lt;= max</label>
+		</location>
+		<location id="id80" x="-289" y="-42">
+			<label kind="invariant" x="-297" y="-25">c &lt;= min</label>
+		</location>
+		<location id="id81" x="-425" y="-42">
+		</location>
+		<location id="id82" x="-144" y="-212">
+			<label kind="invariant" x="-127" y="-221">c &lt;= max</label>
+		</location>
+		<location id="id83" x="-289" y="-212">
+			<label kind="invariant" x="-323" y="-238">c &lt;= min</label>
+		</location>
+		<location id="id84" x="-425" y="-212">
+		</location>
+		<init ref="id84"/>
+		<transition>
+			<source ref="id80"/>
+			<target ref="id78"/>
+			<label kind="synchronisation" x="-331" y="8">P?</label>
+		</transition>
+		<transition>
+			<source ref="id81"/>
+			<target ref="id78"/>
+			<label kind="synchronisation" x="-391" y="8">P?</label>
+		</transition>
+		<transition>
+			<source ref="id79"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="-195" y="-136">R?</label>
+			<nail x="-204" y="-127"/>
+		</transition>
+		<transition>
+			<source ref="id82"/>
+			<target ref="id79"/>
+			<label kind="synchronisation" x="-144" y="-136">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id80"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-331" y="-136">R?</label>
+			<nail x="-340" y="-127"/>
+		</transition>
+		<transition>
+			<source ref="id83"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-289" y="-136">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id81"/>
+			<target ref="id84"/>
+			<label kind="synchronisation" x="-467" y="-144">R?</label>
+			<nail x="-476" y="-136"/>
+		</transition>
+		<transition>
+			<source ref="id84"/>
+			<target ref="id81"/>
+			<label kind="synchronisation" x="-425" y="-144">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id79"/>
+			<target ref="id81"/>
+			<label kind="guard" x="-323" y="102">c == max</label>
+			<nail x="-144" y="93"/>
+			<nail x="-425" y="93"/>
+		</transition>
+		<transition>
+			<source ref="id80"/>
+			<target ref="id79"/>
+			<label kind="guard" x="-255" y="-59">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id81"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-407" y="-59">S?</label>
+			<label kind="assignment" x="-407" y="-42">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id82"/>
+			<target ref="id84"/>
+			<label kind="guard" x="-331" y="-306">c == max</label>
+			<nail x="-144" y="-289"/>
+			<nail x="-425" y="-289"/>
+		</transition>
+		<transition>
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="guard" x="-255" y="-212">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-407" y="-229">S?</label>
+			<label kind="assignment" x="-407" y="-212">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Precedence_Between_Event_Timed</name>
+		<parameter>broadcast chan &amp;P, broadcast chan &amp;S, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int min = 2;
+int max = 6;
+clock c;</declaration>
+		<location id="id85" x="-289" y="102">
+			<name x="-314" y="119">ERROR</name>
+		</location>
+		<location id="id86" x="-289" y="8">
+		</location>
+		<location id="id87" x="-51" y="-85">
+			<label kind="invariant" x="-34" y="-93">c &lt;= max</label>
+		</location>
+		<location id="id88" x="-204" y="-85">
+			<label kind="invariant" x="-214" y="-68">c &lt;= min</label>
+		</location>
+		<location id="id89" x="-365" y="-85">
+		</location>
+		<location id="id90" x="-51" y="-212">
+			<label kind="invariant" x="-34" y="-221">c &lt;= max</label>
+		</location>
+		<location id="id91" x="-204" y="-212">
+			<label kind="invariant" x="-238" y="-238">c &lt;= min</label>
+		</location>
+		<location id="id92" x="-365" y="-212">
+		</location>
+		<init ref="id92"/>
+		<transition>
+			<source ref="id90"/>
+			<target ref="id92"/>
+			<label kind="guard" x="-238" y="-314">c == max</label>
+			<nail x="-51" y="-297"/>
+			<nail x="-365" y="-297"/>
+		</transition>
+		<transition>
+			<source ref="id87"/>
+			<target ref="id89"/>
+			<label kind="guard" x="-255" y="153">c == max</label>
+			<nail x="-51" y="153"/>
+			<nail x="-365" y="153"/>
+		</transition>
+		<transition>
+			<source ref="id87"/>
+			<target ref="id90"/>
+			<label kind="synchronisation" x="-93" y="-161">R?</label>
+			<nail x="-102" y="-153"/>
+		</transition>
+		<transition>
+			<source ref="id88"/>
+			<target ref="id91"/>
+			<label kind="synchronisation" x="-238" y="-161">R?</label>
+			<nail x="-246" y="-153"/>
+		</transition>
+		<transition>
+			<source ref="id89"/>
+			<target ref="id92"/>
+			<label kind="synchronisation" x="-408" y="-161">R?</label>
+			<nail x="-416" y="-153"/>
+		</transition>
+		<transition>
+			<source ref="id90"/>
+			<target ref="id87"/>
+			<label kind="synchronisation" x="-51" y="-161">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id91"/>
+			<target ref="id88"/>
+			<label kind="synchronisation" x="-204" y="-161">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id92"/>
+			<target ref="id89"/>
+			<label kind="synchronisation" x="-365" y="-165">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id86"/>
+			<target ref="id85"/>
+			<label kind="synchronisation" x="-289" y="38">R?</label>
+		</transition>
+		<transition>
+			<source ref="id88"/>
+			<target ref="id86"/>
+			<label kind="synchronisation" x="-246" y="-42">P?</label>
+		</transition>
+		<transition>
+			<source ref="id89"/>
+			<target ref="id86"/>
+			<label kind="synchronisation" x="-348" y="-42">P?</label>
+		</transition>
+		<transition>
+			<source ref="id88"/>
+			<target ref="id87"/>
+			<label kind="guard" x="-178" y="-102">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id89"/>
+			<target ref="id88"/>
+			<label kind="synchronisation" x="-347" y="-102">S?</label>
+			<label kind="assignment" x="-347" y="-85">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id91"/>
+			<target ref="id90"/>
+			<label kind="guard" x="-178" y="-212">c == min</label>
+		</transition>
+		<transition>
+			<source ref="id92"/>
+			<target ref="id91"/>
+			<label kind="synchronisation" x="-347" y="-229">S?</label>
+			<label kind="assignment" x="-347" y="-212">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Absence_Globally_Timed</name>
+		<parameter>int l, int u</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id93" x="-1292" y="-603">
+			<name x="-1302" y="-637">ERROR</name>
+		</location>
+		<location id="id94" x="-1436" y="-603">
+		</location>
+		<location id="id95" x="-1555" y="-603">
+			<committed/>
+		</location>
+		<init ref="id95"/>
+		<transition>
+			<source ref="id94"/>
+			<target ref="id93"/>
+			<label kind="guard" x="-1428" y="-646">c&gt;=l and c&lt;=u</label>
+			<label kind="synchronisation" x="-1402" y="-629">P?</label>
+		</transition>
+		<transition>
+			<source ref="id95"/>
+			<target ref="id94"/>
+			<label kind="assignment" x="-1521" y="-620">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Universality_Globally_Untimed</name>
+		<location id="id96" x="34" y="-8">
+			<name x="24" y="-42">ERROR</name>
+		</location>
+		<location id="id97" x="-102" y="-8">
+		</location>
+		<init ref="id97"/>
+		<transition>
+			<source ref="id97"/>
+			<target ref="id96"/>
+			<label kind="guard" x="-51" y="-34">not P</label>
+		</transition>
+	</template>
+	<template>
+		<name>Universality_Globally_Timed</name>
+		<parameter>int u, int l</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id98" x="187" y="-34">
+			<name x="177" y="-68">ERROR</name>
+		</location>
+		<location id="id99" x="-34" y="-34">
+		</location>
+		<location id="id100" x="-187" y="-34">
+			<committed/>
+		</location>
+		<init ref="id100"/>
+		<transition>
+			<source ref="id99"/>
+			<target ref="id98"/>
+			<label kind="guard" x="-16" y="-68">c&gt;=l and c&lt;=u and not P</label>
+		</transition>
+		<transition>
+			<source ref="id100"/>
+			<target ref="id99"/>
+			<label kind="assignment" x="-144" y="-59">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Existence_Globally_Untimed</name>
+		<location id="id101" x="-357" y="-255">
+			<name x="-367" y="-289">REACHED</name>
+		</location>
+		<location id="id102" x="-510" y="-255">
+		</location>
+		<init ref="id102"/>
+		<transition>
+			<source ref="id102"/>
+			<target ref="id101"/>
+			<label kind="synchronisation" x="-450" y="-280">P?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Existence_Globally_Timed</name>
+		<parameter>int l, int u</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id103" x="331" y="0">
+			<name x="321" y="-34">REACHED</name>
+		</location>
+		<location id="id104" x="136" y="0">
+		</location>
+		<location id="id105" x="34" y="0">
+			<committed/>
+		</location>
+		<init ref="id105"/>
+		<transition>
+			<source ref="id104"/>
+			<target ref="id103"/>
+			<label kind="guard" x="178" y="-34">c&gt;=l and c&lt;=u</label>
+			<label kind="synchronisation" x="221" y="-17">P?</label>
+		</transition>
+		<transition>
+			<source ref="id105"/>
+			<target ref="id104"/>
+			<label kind="assignment" x="59" y="-17">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Existence_Globally_Timed_2</name>
+		<declaration>clock c;</declaration>
+		<location id="id106" x="-246" y="-102">
+			<name x="-256" y="-136">ERROR</name>
+		</location>
+		<location id="id107" x="-246" y="-221">
+			<name x="-256" y="-255">REACHED</name>
+		</location>
+		<location id="id108" x="-357" y="-153">
+			<name x="-367" y="-187">Wait</name>
+			<label kind="invariant" x="-374" y="-136">c&lt;=u</label>
+		</location>
+		<location id="id109" x="-501" y="-153">
+			<committed/>
+		</location>
+		<init ref="id109"/>
+		<transition>
+			<source ref="id108"/>
+			<target ref="id106"/>
+			<label kind="guard" x="-314" y="-153">c&gt;=u</label>
+		</transition>
+		<transition>
+			<source ref="id108"/>
+			<target ref="id107"/>
+			<label kind="guard" x="-323" y="-238">c&gt;=l</label>
+			<label kind="synchronisation" x="-314" y="-221">P?</label>
+		</transition>
+		<transition>
+			<source ref="id109"/>
+			<target ref="id108"/>
+			<label kind="assignment" x="-459" y="-178">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>BoundedExistence_Globally</name>
+		<parameter>int n</parameter>
+		<declaration>int counter;</declaration>
+		<location id="id110" x="-221" y="-178">
+			<name x="-229" y="-161">ERROR</name>
+		</location>
+		<location id="id111" x="-365" y="-178">
+		</location>
+		<location id="id112" x="-518" y="-178">
+			<committed/>
+		</location>
+		<init ref="id112"/>
+		<transition>
+			<source ref="id111"/>
+			<target ref="id111"/>
+			<label kind="guard" x="-399" y="-127">counter &lt; n</label>
+			<label kind="synchronisation" x="-374" y="-110">P?</label>
+			<label kind="assignment" x="-425" y="-93">counter = counter + 1</label>
+			<nail x="-391" y="-136"/>
+			<nail x="-331" y="-136"/>
+		</transition>
+		<transition>
+			<source ref="id111"/>
+			<target ref="id110"/>
+			<label kind="guard" x="-347" y="-212">counter == n</label>
+			<label kind="synchronisation" x="-306" y="-195">P?</label>
+		</transition>
+		<transition>
+			<source ref="id112"/>
+			<target ref="id111"/>
+			<label kind="assignment" x="-484" y="-195">counter = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>BoundedExistenceState_Globally</name>
+		<parameter>int n</parameter>
+		<declaration>int counter;</declaration>
+		<location id="id113" x="-8" y="-221">
+			<name x="-18" y="-255">ERROR</name>
+		</location>
+		<location id="id114" x="-212" y="-221">
+		</location>
+		<location id="id115" x="-374" y="-221">
+		</location>
+		<location id="id116" x="-518" y="-221">
+		</location>
+		<init ref="id116"/>
+		<transition>
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="guard" x="-187" y="-246">counter == n and P</label>
+		</transition>
+		<transition>
+			<source ref="id114"/>
+			<target ref="id115"/>
+			<label kind="guard" x="-357" y="-161">counter &lt; n and P</label>
+			<label kind="assignment" x="-365" y="-144">counter = counter + 1</label>
+			<nail x="-212" y="-161"/>
+			<nail x="-374" y="-161"/>
+		</transition>
+		<transition>
+			<source ref="id115"/>
+			<target ref="id114"/>
+			<label kind="guard" x="-306" y="-246">not P</label>
+		</transition>
+		<transition>
+			<source ref="id116"/>
+			<target ref="id115"/>
+			<label kind="assignment" x="-484" y="-246">counter = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Globally_Untimed</name>
+		<location id="id117" x="-161" y="-212">
+			<name x="-195" y="-195">S_Occurred</name>
+		</location>
+		<location id="id118" x="-280" y="-212">
+			<name x="-323" y="-195">P_Occurred</name>
+		</location>
+		<location id="id119" x="-399" y="-212">
+		</location>
+		<init ref="id119"/>
+		<transition>
+			<source ref="id118"/>
+			<target ref="id117"/>
+			<label kind="synchronisation" x="-238" y="-229">S?</label>
+		</transition>
+		<transition>
+			<source ref="id119"/>
+			<target ref="id118"/>
+			<label kind="synchronisation" x="-348" y="-229">P?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Response_Globally_Timed</name>
+		<parameter>int l, int u</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id120" x="-85" y="-212">
+			<name x="-102" y="-195">S_Occurred</name>
+		</location>
+		<location id="id121" x="-272" y="-212">
+			<name x="-314" y="-195">P_Occurred</name>
+		</location>
+		<location id="id122" x="-416" y="-212">
+		</location>
+		<init ref="id122"/>
+		<transition>
+			<source ref="id121"/>
+			<target ref="id120"/>
+			<label kind="guard" x="-238" y="-246">c&gt;=l and c&lt;=u</label>
+			<label kind="synchronisation" x="-195" y="-229">S?</label>
+		</transition>
+		<transition>
+			<source ref="id122"/>
+			<target ref="id121"/>
+			<label kind="synchronisation" x="-357" y="-246">P?</label>
+			<label kind="assignment" x="-365" y="-229">c=0</label>
+		</transition>
+	</template>
+	<template>
+		<name>timedGloballyP_State</name>
+		<parameter>bool &amp;enteredP, clock &amp;c</parameter>
+		<declaration>
+int t = 4;</declaration>
+		<location id="id123" x="-208" y="-168">
+			<label kind="invariant" x="-304" y="-152">enteredP == true</label>
+		</location>
+		<location id="id124" x="0" y="-168">
+			<label kind="invariant" x="0" y="-200">c &lt;= t</label>
+		</location>
+		<location id="id125" x="200" y="-168">
+			<name x="216" y="-176">ERROR</name>
+		</location>
+		<init ref="id124"/>
+		<transition>
+			<source ref="id123"/>
+			<target ref="id124"/>
+			<label kind="guard" x="-168" y="-192">enteredP == false</label>
+			<label kind="assignment" x="-136" y="-168">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id124"/>
+			<target ref="id123"/>
+			<label kind="guard" x="-152" y="-304">c &lt; t &amp;&amp;
+enteredP == true</label>
+			<nail x="-112" y="-272"/>
+		</transition>
+		<transition>
+			<source ref="id124"/>
+			<target ref="id125"/>
+			<label kind="guard" x="88" y="-160">c &gt;= t</label>
+			<label kind="comments" x="40" y="-138">P doesn't happen in time</label>
+		</transition>
+	</template>
+	<template>
+		<name>timedGloballyP_Event</name>
+		<parameter>broadcast chan &amp;p, clock &amp;c</parameter>
+		<declaration>
+int t = 10;</declaration>
+		<location id="id126" x="104" y="80">
+			<name x="120" y="72">ERROR</name>
+		</location>
+		<location id="id127" x="0" y="80">
+			<label kind="invariant" x="-64" y="72">c &lt;= t</label>
+		</location>
+		<init ref="id127"/>
+		<transition>
+			<source ref="id127"/>
+			<target ref="id127"/>
+			<label kind="synchronisation" x="-8" y="-8">p?</label>
+			<label kind="assignment" x="-16" y="-24">c = 0</label>
+			<nail x="-40" y="40"/>
+			<nail x="0" y="16"/>
+			<nail x="40" y="40"/>
+		</transition>
+		<transition>
+			<source ref="id127"/>
+			<target ref="id126"/>
+			<label kind="guard" x="40" y="64">c &gt;= t</label>
+		</transition>
+	</template>
+	<template>
+		<name>timedBeforeQP_State</name>
+		<parameter>bool &amp;enteredP, broadcast chan &amp;Q, clock c</parameter>
+		<declaration>int t = 10;</declaration>
+		<location id="id128" x="-80" y="0">
+			<label kind="invariant" x="-200" y="-32">enteredP == true</label>
+		</location>
+		<location id="id129" x="256" y="0">
+			<name x="232" y="-40">ERROR</name>
+		</location>
+		<location id="id130" x="96" y="0">
+			<label kind="invariant" x="88" y="-32">c &lt;= t</label>
+		</location>
+		<location id="id131" x="96" y="112">
+		</location>
+		<init ref="id131"/>
+		<transition>
+			<source ref="id128"/>
+			<target ref="id130"/>
+			<label kind="guard" x="-64" y="0">enteredP == false</label>
+			<label kind="assignment" x="-16" y="-16">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id130"/>
+			<target ref="id128"/>
+			<label kind="guard" x="-40" y="-88">c &lt;= t &amp;&amp;
+enteredP == true</label>
+			<nail x="16" y="-48"/>
+		</transition>
+		<transition>
+			<source ref="id130"/>
+			<target ref="id129"/>
+			<label kind="guard" x="168" y="-16">c &gt;= t</label>
+		</transition>
+		<transition>
+			<source ref="id131"/>
+			<target ref="id130"/>
+			<label kind="synchronisation" x="96" y="40">Q?</label>
+			<label kind="assignment" x="96" y="64">c = 0</label>
+			<label kind="comments" x="36" y="86">If Q is a state, simply use the construct with the boolean enteredQ instead of the sync</label>
+		</transition>
+	</template>
+	<template>
+		<name>timedAfterQUntilRP_state</name>
+		<parameter>bool &amp;enteredP, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int t = 10;
+clock c;</declaration>
+		<location id="id132" x="200" y="24">
+			<name x="216" y="16">ERROR</name>
+		</location>
+		<location id="id133" x="-168" y="24">
+			<label kind="invariant" x="-288" y="-8">enteredP == true</label>
+		</location>
+		<location id="id134" x="8" y="24">
+			<label kind="invariant" x="-8" y="-40">c &lt;= t &amp;&amp;
+enteredP == false</label>
+		</location>
+		<location id="id135" x="120" y="104">
+		</location>
+		<init ref="id135"/>
+		<transition>
+			<source ref="id135"/>
+			<target ref="id133"/>
+			<label kind="synchronisation" x="-152" y="80">Q?</label>
+			<nail x="-168" y="104"/>
+		</transition>
+		<transition>
+			<source ref="id133"/>
+			<target ref="id135"/>
+			<label kind="synchronisation" x="-184" y="136">R?</label>
+			<nail x="-200" y="24"/>
+			<nail x="-200" y="160"/>
+			<nail x="120" y="160"/>
+		</transition>
+		<transition>
+			<source ref="id134"/>
+			<target ref="id135"/>
+			<label kind="synchronisation" x="96" y="40">R?</label>
+			<nail x="112" y="64"/>
+		</transition>
+		<transition>
+			<source ref="id135"/>
+			<target ref="id134"/>
+			<label kind="synchronisation" x="56" y="72">Q?</label>
+			<label kind="assignment" x="32" y="56">c = 0</label>
+			<nail x="48" y="88"/>
+		</transition>
+		<transition>
+			<source ref="id133"/>
+			<target ref="id134"/>
+			<label kind="guard" x="-144" y="40">enteredP == false</label>
+			<label kind="assignment" x="-136" y="24">c = 0</label>
+		</transition>
+		<transition>
+			<source ref="id134"/>
+			<target ref="id132"/>
+			<label kind="guard" x="104" y="0">c &gt;= t</label>
+		</transition>
+		<transition>
+			<source ref="id134"/>
+			<target ref="id133"/>
+			<label kind="guard" x="-144" y="-128">c &lt; t &amp;&amp;
+enteredP == true</label>
+			<nail x="-88" y="-96"/>
+		</transition>
+	</template>
+	<template>
+		<name>timedAfterQUntilRP_event</name>
+		<parameter>broadcast chan &amp;p, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int t = 10;
+clock c;</declaration>
+		<location id="id136" x="-72" y="16">
+			<name x="-82" y="-14">ERROR</name>
+		</location>
+		<location id="id137" x="-168" y="16">
+			<label kind="invariant" x="-184" y="32">c &lt;=t</label>
+		</location>
+		<location id="id138" x="-296" y="16">
+		</location>
+		<init ref="id137"/>
+		<transition>
+			<source ref="id138"/>
+			<target ref="id137"/>
+			<label kind="synchronisation" x="-240" y="80">Q?</label>
+			<label kind="assignment" x="-248" y="48">c = 0</label>
+			<nail x="-232" y="80"/>
+		</transition>
+		<transition>
+			<source ref="id137"/>
+			<target ref="id138"/>
+			<label kind="synchronisation" x="-232" y="0">R?</label>
+		</transition>
+		<transition>
+			<source ref="id137"/>
+			<target ref="id136"/>
+			<label kind="guard" x="-144" y="0">c &gt;= t</label>
+		</transition>
+		<transition>
+			<source ref="id137"/>
+			<target ref="id137"/>
+			<label kind="synchronisation" x="-176" y="-56">p?</label>
+			<label kind="assignment" x="-192" y="-72">c = 0</label>
+			<nail x="-216" y="-56"/>
+			<nail x="-128" y="-56"/>
+		</transition>
+	</template>
+	<template>
+		<name>timedBetweenQRP_event</name>
+		<parameter>broadcast chan &amp;p, broadcast chan &amp;Q, broadcast chan &amp;R</parameter>
+		<declaration>int t = 10;
+clock c;</declaration>
+		<location id="id139" x="-312" y="112">
+			<name x="-336" y="128">ERROR</name>
+		</location>
+		<location id="id140" x="-312" y="-16">
+			<name x="-322" y="-46">mayBeError</name>
+		</location>
+		<location id="id141" x="-472" y="-16">
+			<label kind="invariant" x="-504" y="0">c &lt;= t</label>
+		</location>
+		<location id="id142" x="-640" y="-16">
+		</location>
+		<init ref="id142"/>
+		<transition>
+			<source ref="id141"/>
+			<target ref="id142"/>
+			<label kind="synchronisation" x="-560" y="0">R?</label>
+			<nail x="-552" y="32"/>
+		</transition>
+		<transition>
+			<source ref="id140"/>
+			<target ref="id139"/>
+			<label kind="synchronisation" x="-344" y="32">R?</label>
+		</transition>
+		<transition>
+			<source ref="id141"/>
+			<target ref="id140"/>
+			<label kind="guard" x="-416" y="-40">c &gt;= t</label>
+		</transition>
+		<transition>
+			<source ref="id141"/>
+			<target ref="id141"/>
+			<label kind="synchronisation" x="-480" y="-72">p?</label>
+			<label kind="assignment" x="-488" y="-88">c = 0</label>
+			<nail x="-552" y="-72"/>
+			<nail x="-400" y="-72"/>
+		</transition>
+		<transition>
+			<source ref="id142"/>
+			<target ref="id141"/>
+			<label kind="synchronisation" x="-576" y="-40">Q?</label>
+			<label kind="assignment" x="-584" y="-16">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>timedBetweenQRP_state</name>
+		<parameter>chan &amp;enteredP, chan &amp;leftP, broadcast chan &amp;Q, broadcast chan &amp;R, bool &amp;stateP</parameter>
+		<declaration>clock c;
+int t = 10;</declaration>
+		<location id="id143" x="0" y="-104">
+			<label kind="invariant" x="16" y="-112">stateP == true</label>
+		</location>
+		<location id="id144" x="136" y="168">
+			<name x="152" y="160">ERROR</name>
+		</location>
+		<location id="id145" x="136" y="0">
+			<name x="126" y="-30">mayBeERROR</name>
+		</location>
+		<location id="id146" x="-176" y="0">
+		</location>
+		<location id="id147" x="0" y="0">
+			<label kind="invariant" x="-10" y="15">c &lt;= t</label>
+		</location>
+		<init ref="id146"/>
+		<transition>
+			<source ref="id143"/>
+			<target ref="id146"/>
+			<label kind="synchronisation" x="-160" y="-216">R?</label>
+			<nail x="0" y="-200"/>
+			<nail x="-240" y="-200"/>
+			<nail x="-240" y="0"/>
+		</transition>
+		<transition>
+			<source ref="id146"/>
+			<target ref="id143"/>
+			<label kind="synchronisation" x="-152" y="-120">Q?</label>
+			<nail x="-176" y="-104"/>
+		</transition>
+		<transition>
+			<source ref="id143"/>
+			<target ref="id147"/>
+			<label kind="synchronisation" x="-112" y="-64">leftP?</label>
+			<label kind="assignment" x="-104" y="-48">c = 0</label>
+			<nail x="-72" y="-56"/>
+		</transition>
+		<transition>
+			<source ref="id147"/>
+			<target ref="id143"/>
+			<label kind="synchronisation" x="0" y="-64">enteredP?</label>
+		</transition>
+		<transition>
+			<source ref="id147"/>
+			<target ref="id146"/>
+			<label kind="synchronisation" x="-96" y="56">R?</label>
+			<nail x="-88" y="56"/>
+		</transition>
+		<transition>
+			<source ref="id145"/>
+			<target ref="id144"/>
+			<label kind="synchronisation" x="112" y="80">R?</label>
+		</transition>
+		<transition>
+			<source ref="id147"/>
+			<target ref="id145"/>
+			<label kind="guard" x="48" y="-24">c&gt;= t</label>
+		</transition>
+		<transition>
+			<source ref="id146"/>
+			<target ref="id147"/>
+			<label kind="synchronisation" x="-148" y="-15">Q?</label>
+			<label kind="assignment" x="-148" y="0">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name x="5" y="5">DurationGlobally</name>
+		<parameter>broadcast chan &amp;leadingToP</parameter>
+		<declaration>// Place local declarations here.
+clock c;</declaration>
+		<location id="id148" x="-176" y="-176">
+		</location>
+		<init ref="id148"/>
+		<transition>
+			<source ref="id148"/>
+			<target ref="id148"/>
+			<label kind="synchronisation" x="-216" y="-256">leadingToP?</label>
+			<label kind="assignment" x="-208" y="-240">c = 0</label>
+			<nail x="-240" y="-224"/>
+			<nail x="-120" y="-224"/>
+		</transition>
+	</template>
+	<template>
+		<name>DurationBeforeQ</name>
+		<parameter>broadcast chan &amp;leadingToP, broadcast chan &amp;Q</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id149" x="144" y="0">
+			<name x="134" y="-30">DONE</name>
+		</location>
+		<location id="id150" x="0" y="0">
+		</location>
+		<init ref="id150"/>
+		<transition>
+			<source ref="id150"/>
+			<target ref="id149"/>
+			<label kind="synchronisation" x="64" y="-16">Q?</label>
+		</transition>
+		<transition>
+			<source ref="id150"/>
+			<target ref="id150"/>
+			<label kind="synchronisation" x="-48" y="-80">leadingToP?</label>
+			<label kind="assignment" x="-32" y="-56">c = 0</label>
+			<nail x="-56" y="-40"/>
+			<nail x="48" y="-40"/>
+		</transition>
+	</template>
+	<template>
+		<name>DurationAfterQ</name>
+		<parameter>broadcast chan &amp;leadingToP, broadcast chan &amp;Q</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id151" x="112" y="0">
+			<name x="104" y="16">READY</name>
+		</location>
+		<location id="id152" x="0" y="0">
+		</location>
+		<init ref="id152"/>
+		<transition>
+			<source ref="id151"/>
+			<target ref="id151"/>
+			<label kind="synchronisation" x="64" y="-64">leadingToP?</label>
+			<label kind="assignment" x="88" y="-48">c = 0</label>
+			<nail x="64" y="-48"/>
+			<nail x="152" y="-48"/>
+		</transition>
+		<transition>
+			<source ref="id152"/>
+			<target ref="id151"/>
+			<label kind="synchronisation" x="32" y="-24">Q?</label>
+			<label kind="assignment" x="24" y="8">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>DurationAfterQBeforeR</name>
+		<parameter>broadcast chan &amp;Q, broadcast chan &amp;R, broadcast chan &amp;leadingToP</parameter>
+		<declaration>clock c;</declaration>
+		<location id="id153" x="96" y="-8">
+		</location>
+		<location id="id154" x="-8" y="-8">
+			<name x="-72" y="-24">FINISH</name>
+		</location>
+		<init ref="id154"/>
+		<transition>
+			<source ref="id153"/>
+			<target ref="id154"/>
+			<label kind="synchronisation" x="32" y="48">R?</label>
+			<nail x="40" y="48"/>
+		</transition>
+		<transition>
+			<source ref="id153"/>
+			<target ref="id153"/>
+			<label kind="synchronisation" x="48" y="-72">leadingToP?</label>
+			<label kind="assignment" x="72" y="-48">c = 0</label>
+			<nail x="40" y="-48"/>
+			<nail x="136" y="-48"/>
+		</transition>
+		<transition>
+			<source ref="id154"/>
+			<target ref="id153"/>
+			<label kind="synchronisation" x="24" y="-32">Q?</label>
+			<label kind="assignment" x="16" y="-8">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>MinDurationBetweenQR</name>
+		<parameter>broadcast chan &amp;Q, broadcast chan &amp;R, broadcast chan &amp;leftP</parameter>
+		<declaration>int t  = 10;
+clock c;</declaration>
+		<location id="id155" x="224" y="96">
+			<name x="240" y="88">ERROR</name>
+		</location>
+		<location id="id156" x="168" y="-144">
+			<committed/>
+		</location>
+		<location id="id157" x="224" y="0">
+			<name x="248" y="-8">MayBeERROR</name>
+		</location>
+		<location id="id158" x="96" y="0">
+			<name x="112" y="-8">READY</name>
+		</location>
+		<location id="id159" x="0" y="0">
+		</location>
+		<init ref="id159"/>
+		<transition>
+			<source ref="id157"/>
+			<target ref="id155"/>
+			<label kind="synchronisation" x="200" y="40">R?</label>
+		</transition>
+		<transition>
+			<source ref="id156"/>
+			<target ref="id158"/>
+			<label kind="guard" x="64" y="-144">c&gt;= t</label>
+			<label kind="assignment" x="64" y="-128">c = 0</label>
+			<nail x="32" y="-144"/>
+		</transition>
+		<transition>
+			<source ref="id156"/>
+			<target ref="id157"/>
+			<label kind="guard" x="200" y="-88">c &lt; t</label>
+		</transition>
+		<transition>
+			<source ref="id158"/>
+			<target ref="id156"/>
+			<label kind="synchronisation" x="96" y="-88">leftP?</label>
+		</transition>
+		<transition>
+			<source ref="id158"/>
+			<target ref="id159"/>
+			<label kind="synchronisation" x="40" y="56">R?</label>
+			<nail x="48" y="48"/>
+		</transition>
+		<transition>
+			<source ref="id159"/>
+			<target ref="id158"/>
+			<label kind="synchronisation" x="32" y="-24">Q?</label>
+			<label kind="assignment" x="24" y="0">c = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>MaxDurationBetweenQR</name>
+		<parameter>broadcast chan &amp;Q, broadcast chan &amp;R, broadcast chan &amp;leftP</parameter>
+		<declaration>int t  = 10;
+clock c;</declaration>
+		<location id="id160" x="-184" y="-80">
+			<name x="-160" y="-96">ERROR</name>
+		</location>
+		<location id="id161" x="-184" y="-192">
+			<name x="-168" y="-200">MayBeERROR</name>
+		</location>
+		<location id="id162" x="-256" y="-296">
+			<committed/>
+		</location>
+		<location id="id163" x="-336" y="-192">
+			<name x="-312" y="-200">READY</name>
+		</location>
+		<location id="id164" x="-480" y="-192">
+		</location>
+		<init ref="id164"/>
+		<transition>
+			<source ref="id162"/>
+			<target ref="id163"/>
+			<label kind="guard" x="-368" y="-328">c &lt;= t</label>
+			<label kind="assignment" x="-368" y="-312">c = 0</label>
+			<nail x="-384" y="-296"/>
+		</transition>
+		<transition>
+			<source ref="id161"/>
+			<target ref="id160"/>
+		</transition>
+		<transition>
+			<source ref="id162"/>
+			<target ref="id161"/>
+			<label kind="guard" x="-224" y="-272">c &gt; t</label>
+		</transition>
+		<transition>
+			<source ref="id163"/>
+			<target ref="id162"/>
+			<label kind="synchronisation" x="-336" y="-256">leftP?</label>
+		</transition>
+		<transition>
+			<source ref="id163"/>
+			<target ref="id164"/>
+			<label kind="synchronisation" x="-424" y="-160">R?</label>
+			<nail x="-416" y="-128"/>
+		</transition>
+		<transition>
+			<source ref="id164"/>
+			<target ref="id163"/>
+			<label kind="synchronisation" x="-432" y="-216">Q?</label>
+			<label kind="assignment" x="-440" y="-192">c = 0</label>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+IBoundedExistenceGlobally = BoundedExistence_Globally(10);
+// List one or more processes to be composed into a system.
+system IBoundedExistenceGlobally;
+    </system>
+	<queries>
+	</queries>
+</nta>

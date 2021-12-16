@@ -1,1 +1,0 @@
-Property Specification Patterns for UPPAAL
