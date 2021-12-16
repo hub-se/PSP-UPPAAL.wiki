@@ -142,7 +142,3 @@ A[] not ERROR
 A[] INIT imply not Q
 A[] INTERVALOPEN imply P
 ```
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

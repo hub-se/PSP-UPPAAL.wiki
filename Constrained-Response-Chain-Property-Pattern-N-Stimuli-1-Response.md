@@ -139,8 +139,3 @@ A[] not ERROR
 ```
 
 ![Constrained Response Chain Until timed observer](img/ResponseChainConstrainedN1_State_Until_Timed.png)
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

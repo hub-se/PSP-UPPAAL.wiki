@@ -3,7 +3,6 @@
 - [Introduction](#introduction)
 - [Property Specification Patterns mapped to UPPAAL](#property-specification-patterns-mapped-to-uppaal)
 	- [State-based Property Specification Patterns](#state-based-property-specification-patterns)
-	- [Event-based Property Specification Patterns](#event-based-property-specification-patterns)
 - [Techniques Enabling Verification with UPPAAL](#techniques-enabling-verification-with-uppaal)
 	- [The Flag Technique](#the-flag-technique)
 	- [The Debt Technique](#the-debt-technique)
@@ -74,12 +73,6 @@ In UPPAAL, we may observe actions (events) and (shared) variables. Variables can
 
 The state-based property specification patterns for UPPAAL can be found
 [here](https://github.com/thomas-vogel/UPPAAL-PSP-int/wiki/State-based-Specification-Patterns-for-UPPAAL)
-
-
-## Event-based Property Specification Patterns
-
-The event-based property specification patterns for UPPAAL can be found
-[here](https://github.com/thomas-vogel/UPPAAL-PSP-int/wiki/Event-based-Specification-Patterns-for-UPPAAL)
 
 
 # Techniques Enabling Verification with UPPAAL

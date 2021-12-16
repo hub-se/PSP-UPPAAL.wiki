@@ -1,6 +1,5 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
-* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -59,8 +58,3 @@ A[] INIT imply not Q // warning
 
 ### Timed
 _A time-constrained extension for the bounded existence is not applicable._
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

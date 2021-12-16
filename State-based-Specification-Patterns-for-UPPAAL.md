@@ -52,58 +52,29 @@ To enable the verification with UPPAAL, we use the observer or flag techniques (
 
 For each pattern for either the untimed or timed version, we consider five scopes.
 
-|   | Pattern                                               | Untimed | Timed   | QA* | Tool**|
-| -:| ----------------------------------------------------- |:-------:|:-------:|:---:|:-----:|
-| 1 | Absence                                               | ✓       | ✓       | ✓   | ✓     |
-| 2 | Universality                                          | ✓       | ✓       | ✓   | ✓     |
-| 3 | Existence                                             | ✓       | ✓       | ✓   | ✓     |
-| 4 | Bounded Existence                                     | ✓       | N/A     | ✓   | ✓     |
-| 5 | Recurrence                                            | ✓	      | ✓       | ✓   | ✓     |
-| 6 | Response                                              | ✓       | ✓       | ✓   | ✓     |
-| 7 | Minimum Duration                                      | N/A     | ✓       | ✓   | ✓     |
-| 8 | Maximum Duration                                      | N/A     | ✓       | ✓   | ✓     |
-| 9 | Until                                                 | ✓       | ✓       | ✓   | ✓     |
-|10 | Constrained Response                                  | ✓       | ✓       |     | ✓     |
-|11 | Response Chain: 1 stimulus - N responses              | ✓       | ✓       |     | ✓     |
-|12 | Response Chain: N stimuli - 1 response                | ✓       | ✓       |     | ✓     |
-|13 | Response Invariance                                   | ✓       | ✓       |     | ✓     |
-|14 | Constrained Response Chain: 1 stimulus - N responses  | ✓       | ✓       |     | ✓     |
-|17 | Constrained Response Chain: N stimuli - 1 response    | ✓       | ✓       |     | ✓     |
-|16 | Precedence                                            | ✓       |(✓)      | --  | ✓     |
-|17 | Precedence Chain: N causes - 1 effect                 | ✓       | --      | --  | ✓     |
-|18 | Precedence Chain: 1 cause - N effects                 | ✓       | --      | --  | ✓     |
-|19 | Constrained Precedence Chain: N causes - 1 effect     | ✓       | --      | --  | ✓     |
-|20 | Constrained Precedence Chain: 1 cause - N effects     | ✓       | --      | --  | ✓     |
+|   | Pattern                                               | Untimed | Timed   |
+| -:| ----------------------------------------------------- |:-------:|:-------:|
+| 1 | Absence                                               | ✓       | ✓       |
+| 2 | Universality                                          | ✓       | ✓       |
+| 3 | Existence                                             | ✓       | ✓       |
+| 4 | Bounded Existence                                     | ✓       | N/A     |
+| 5 | Recurrence                                            | ✓	      | ✓       |
+| 6 | Response                                              | ✓       | ✓       |
+| 7 | Minimum Duration                                      | N/A     | ✓       |
+| 8 | Maximum Duration                                      | N/A     | ✓       |
+| 9 | Until                                                 | ✓       | ✓       |
+|10 | Constrained Response                                  | ✓       | ✓       |
+|11 | Response Chain: 1 stimulus - N responses              | ✓       | ✓       |
+|12 | Response Chain: N stimuli - 1 response                | ✓       | ✓       |
+|13 | Response Invariance                                   | ✓       | ✓       |
+|14 | Constrained Response Chain: 1 stimulus - N responses  | ✓       | ✓       |
+|17 | Constrained Response Chain: N stimuli - 1 response    | ✓       | ✓       |
+|16 | Precedence                                            | ✓       | N/A     |
+|17 | Precedence Chain: N causes - 1 effect                 | ✓       | N/A     |
+|18 | Precedence Chain: 1 cause - N effects                 | ✓       | N/A     |
+|19 | Constrained Precedence Chain: N causes - 1 effect     | ✓       | N/A     |
+|20 | Constrained Precedence Chain: 1 cause - N effects     | ✓       | N/A     |
 
-
-\* __Quality Assurance__
-
-For each pattern:
-* Review correctness of the pattern
-* If there are alternatives of solutions (e.g., multiple observers), select __one__ of them to be used in the tool.
-  * If there is an observer for used alternative, the corresponding __UPPAAL file__ as well as the __name of the template__ in the UPPAAL model should be named `<pattern name>_State_<scope name>_Timed|Untimed`.
-  * Any alternative observer should be named `<pattern name>_State_<scope name>_Timed|Untimed_Alt<n>` where `n` is the number of the alternative starting with `1` while the template name should not have the `Alt` suffix.
-  * The image files of observers used in the Wiki should be named identically and consistent to the observer UPPAAL models.
-  * Check the folder of observer files (`/observer_templates`) and the folder of images of the Wiki (`/img`) that there are no useless files left for the pattern.
-* Observer
-  * In the observer model, the instance of the observer should be called `Observer`.
-  * If there are time bounds, the lower time bound is named `t1`, the upper time bound is named `t2`. Change observers and queries accordingly (sometimes we used `l`and `u` instead of `t1` and `t2`).
-  * If the observer automaton has parameters, remove these parameters and declare global attributes for them in `Declarations` (_not_ in `System declarations`).
-  * If the observers uses local variables such as a local clock, these should be declared _locally_.
-  * Names of locations of the observer must not contain any `_` except that the `_` comes after a placeholder such as `P` as in `P_happens`. Thus, names such as `SCOPE_OPEN` should be avoided.
-  * Check that synchronizations with the system model uses the channels suffixed with `_reached?` and `_left?`, and attributes suffixed with `_holds` and `_held_once`.
-* Queries
-  * Check that all needed queries are contained in the UPPAAL model. Queries that are not needed should be removed from the model.
-  * All queries use the name `Observer` when referring to an observer location: `Observer.<location name>`
-  * Placeholders in queries have the prefix `$`, for instance, `$t1` and `$Q`.
-* Clean Wiki page of the pattern.
-* Create example for testing the pattern with a case study.
-
-\*\* __Tool integration__
-
-For each pattern:
-* For the cases that do not require an observer, integrate the formulas in the properties file. In the tool, placeholders must be prefixed by `$`.
-* Test the pattern by examples created in the QA step.
 
 
 ***

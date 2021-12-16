@@ -128,8 +128,3 @@ A[] not ERROR
 ```
 
 ![Until Until Q and R timed observer](img/Until_State_Until_Timed.png)
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

@@ -39,8 +39,3 @@ An untimed version of this pattern is not applicable.
 `A[] (State AND c <= t1) imply P`
 
 ![Minimum Duration After Q until R](img/minimumDuration_State_Until_Timed.png)
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

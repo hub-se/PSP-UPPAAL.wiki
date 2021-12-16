@@ -4,7 +4,7 @@ Lindahl et al. [1] performed a case study with the UPPAAL tool back in 1998. The
 
 ### Problems
 
-With only images of the UPPAAL model available, we re-modelled the system as specified. It can be found [HERE](https://github.com/thomas-vogel/UPPAAL-PSP-int/blob/main/models/case-studies/Lindahl1998.xml).
+With only images of the UPPAAL model available, we re-modelled the system as specified. 
 The Interface automaton that was given only represents the gear change from gear 1 to gear 2. The other automatons' initial states suggest that the process would start with a gear 0. To start with gear 1, we adjusted the system:
 Since the Interface wants to change gear from first to second gear, it is safe to assume that the car is already driving forwards. This results in the engine delivering torque through the gearbox. Therefore we conclude that the Engine should start initially in state Torque.
 When the gear is set to 1, the gearbox should not start in Neutral, but instead in state Idle.

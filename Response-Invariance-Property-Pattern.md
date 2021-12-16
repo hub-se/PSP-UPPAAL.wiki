@@ -70,8 +70,3 @@ This scope is equivalent to 'Universality, After Q' where `Q` is `P` and the ori
 `A[] not ERROR`
 
 ![Response Invariance after Q until R timed observer](img/ResponseInvariance_State_Until_Timed.png)
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

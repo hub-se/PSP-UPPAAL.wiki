@@ -98,8 +98,3 @@ A [] P_happens imply (not ZS)
 ```
 
 ![Response after Q until R timed observer](img/ResponseConstrained_State_Until_Timed.png)
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).

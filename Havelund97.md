@@ -4,7 +4,7 @@ Havelund et al. [1] performed a case study with the UPPAAL tool back in 1997. Th
 
 ### Problems
 
-With only images of the UPPAAL model available, we re-modelled the system as specified. It can be found [HERE](https://github.com/thomas-vogel/UPPAAL-PSP-int/blob/main/models/case-studies/Havelund1997.xml).
+With only images of the UPPAAL model available, we re-modelled the system as specified. 
 
 Additionally, the provided models used variables to model interesting behaviour, instead of states. We therefore had to adapt the model by hand to make it applicable to our tool. We did this for every part of the requirement on its own as to not introduce too many changes into the model at once. Since our changes should not change the model's behaviour, all the changes could be made to a single model, but to enhance readability we discarded this approach.
 
@@ -117,7 +117,7 @@ When we implemented the fix that was provided by Havelund et al. we were able to
 
 Similarly to the observations stated by Havelund et al. our approach, too, found that the property was violated. Creating the observer and annotating the model took 0.775s. 15 states and 17 transitions were added automatically. The verification with UPPAAL took 0.527s and consumed 10.824MB memory.
 
-When we implemented the fix that was provided by Havelund et al. we were able to verify that the property holds. We again created observers and annotated the model automatically, this took 0.677s, again 15 states and 17 transitions were added. The verification with UPPAAL took 8,761s and consumed 128.552MB memory. 
+When we implemented the fix that was provided by Havelund et al. we were able to verify that the property holds. We again created observers and annotated the model automatically, this took 0.677s, again 15 states and 17 transitions were added. The verification with UPPAAL took 8,761s and consumed 128.552MB memory.
 
 
 **Summary**

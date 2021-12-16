@@ -1,6 +1,5 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
-* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -135,8 +134,3 @@ with
 A<> Observer.INIT imply Q and R // warning
 A[] not ERROR
 ```
-
-
-## Event-Based Pattern
-
-See [here](Event-based-Specification-Patterns-for-UPPAAL).
