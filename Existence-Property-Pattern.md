@@ -1,6 +1,5 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
-* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 

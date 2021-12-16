@@ -1,6 +1,5 @@
 * [Description](#description)
 * [State-Based Pattern](#state-based-pattern)
-* [Event-Based Pattern](#event-based-pattern)
 
 ## Description
 
@@ -43,4 +42,4 @@ The observer checks if `S` is reached before `P`: Once S is reached the Path doe
 ![Precedence after Q until R untimed observer](img/Precedence_State_Until_Untimed.png)
 
 ### Timed
-* The timed version of the Precedence pattern, including its variance with Chains, is not applicable in UPPAAL. Any instance of `S` would have to be taken into consideration when evaluating an instance of `P`. UPPAAL, however, cannot handle arbitrary many variables, states, or arrays with arbitrary length. 
+* The timed version of the Precedence pattern, including its variance with Chains, is not applicable in UPPAAL. Any instance of `S` would have to be taken into consideration when evaluating an instance of `P`. UPPAAL, however, cannot handle arbitrary many variables, states, or arrays with arbitrary length.
