@@ -4,6 +4,6 @@ We looked for case studies using UPPAAL to assemble a set of models that we coul
 
 **[Lindahl 1998](Lindahl98)**
 
-**[Rodrigues 2018](Rodrigues18)** (
+**[Rodrigues 2018](Rodrigues18)** 
 
 **[Havelund 1997](Havelund97)**
